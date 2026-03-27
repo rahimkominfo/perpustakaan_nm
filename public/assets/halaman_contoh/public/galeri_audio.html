@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Galeri Audio - Sacred Archive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-variant": "#dce2f7",
+              "on-secondary-fixed": "#261a00",
+              "surface-dim": "#d3daef",
+              "surface-container-highest": "#dce2f7",
+              "tertiary": "#003623",
+              "secondary": "#795900",
+              "on-tertiary-fixed": "#002113",
+              "error-container": "#ffdad6",
+              "on-primary-container": "#80bea6",
+              "on-error": "#ffffff",
+              "surface-container-low": "#f1f3ff",
+              "primary-fixed-dim": "#95d3ba",
+              "on-secondary-fixed-variant": "#5b4300",
+              "on-secondary": "#ffffff",
+              "on-tertiary-fixed-variant": "#005236",
+              "surface": "#f9f9ff",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#6ffbbe",
+              "on-error-container": "#93000a",
+              "on-background": "#141b2b",
+              "background": "#f9f9ff",
+              "on-secondary-container": "#755700",
+              "surface-container-high": "#e1e8fd",
+              "secondary-container": "#fece65",
+              "surface-bright": "#f9f9ff",
+              "primary": "#003527",
+              "outline-variant": "#bfc9c3",
+              "inverse-on-surface": "#edf0ff",
+              "tertiary-fixed-dim": "#4edea3",
+              "on-primary-fixed": "#002117",
+              "surface-container": "#e9edff",
+              "primary-container": "#064e3b",
+              "on-primary-fixed-variant": "#0b513d",
+              "on-surface-variant": "#404944",
+              "inverse-surface": "#293040",
+              "tertiary-container": "#004f34",
+              "error": "#ba1a1a",
+              "secondary-fixed-dim": "#eec058",
+              "on-surface": "#141b2b",
+              "outline": "#707974",
+              "on-tertiary-container": "#31c98f",
+              "secondary-fixed": "#ffdf9f",
+              "on-tertiary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "surface-tint": "#2b6954",
+              "primary-fixed": "#b0f0d6",
+              "inverse-primary": "#95d3ba"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .audio-progress::-webkit-slider-runnable-track { background: #e9edff; border-radius: 99px; height: 4px; }
+        .audio-progress::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; margin-top: -6px; background-color: #2b6954; height: 16px; width: 16px; border-radius: 50%; border: 2px solid white; cursor: pointer; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #bfc9c3; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-secondary-container">
+<!-- TopNavBar -->
+<nav class="bg-white/80 dark:bg-emerald-950/80 backdrop-blur-xl docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center px-8 py-4 w-full max-w-screen-2xl mx-auto">
+<div class="text-2xl font-extrabold tracking-tighter text-emerald-900 dark:text-emerald-50 font-headline">
+                Sacred Archive
+            </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-emerald-800/70 dark:text-emerald-200/70 hover:text-emerald-900 dark:hover:text-emerald-50 font-headline font-bold tracking-tight transition-all duration-300" href="#">Manuscripts</a>
+<a class="text-emerald-800/70 dark:text-emerald-200/70 hover:text-emerald-900 dark:hover:text-emerald-50 font-headline font-bold tracking-tight transition-all duration-300" href="#">Lectures</a>
+<a class="text-amber-600 dark:text-amber-400 border-b-2 border-amber-500 pb-1 font-headline font-bold tracking-tight transition-all duration-300" href="#">Audio</a>
+<a class="text-emerald-800/70 dark:text-emerald-200/70 hover:text-emerald-900 dark:hover:text-emerald-50 font-headline font-bold tracking-tight transition-all duration-300" href="#">Galleries</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-emerald-50/50 dark:hover:bg-emerald-800/30 transition-all duration-300 rounded-full">
+<span class="material-symbols-outlined text-emerald-900">notifications</span>
+</button>
+<button class="p-2 hover:bg-emerald-50/50 dark:hover:bg-emerald-800/30 transition-all duration-300 rounded-full">
+<span class="material-symbols-outlined text-emerald-900">account_circle</span>
+</button>
+</div>
+</div>
+</nav>
+<div class="flex min-h-screen max-w-screen-2xl mx-auto">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col gap-2 p-4 bg-slate-50 dark:bg-emerald-950 h-[calc(100vh-72px)] w-64 border-r border-emerald-100/10 sticky top-[72px]">
+<div class="mb-6 px-4">
+<h3 class="text-lg font-bold text-emerald-900 font-headline">Media Library</h3>
+<p class="text-xs font-medium opacity-60">Curated Archives</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="text-emerald-700/60 dark:text-emerald-300/60 px-4 py-3 hover:bg-emerald-50 dark:hover:bg-emerald-900/50 transition-colors duration-200 rounded-lg flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+<span>Images</span>
+</a>
+<a class="text-emerald-700/60 dark:text-emerald-300/60 px-4 py-3 hover:bg-emerald-50 dark:hover:bg-emerald-900/50 transition-colors duration-200 rounded-lg flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" data-icon="movie">movie</span>
+<span>Videos</span>
+</a>
+<a class="bg-emerald-100/50 dark:bg-emerald-800/40 text-emerald-900 dark:text-amber-400 rounded-lg px-4 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" data-icon="audiotrack" data-weight="fill" style="font-variation-settings: 'FILL' 1;">audiotrack</span>
+<span class="font-medium">Audio</span>
+</a>
+<a class="text-emerald-700/60 dark:text-emerald-300/60 px-4 py-3 hover:bg-emerald-50 dark:hover:bg-emerald-900/50 transition-colors duration-200 rounded-lg flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome_motion">auto_awesome_motion</span>
+<span>Collections</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 bg-surface-container-low/30 min-h-screen px-6 md:px-12 pt-10 pb-20">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-8 text-label-md font-medium text-outline">
+<a class="hover:text-primary transition-colors" href="#">Beranda</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Arsip</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Galeri Audio</span>
+</nav>
+<!-- Page Title & Hero Intro -->
+<div class="mb-12">
+<h1 class="text-display-lg font-headline font-extrabold tracking-tight text-primary mb-4 leading-tight">
+                    Galeri Audio
+                </h1>
+<p class="max-w-2xl text-on-surface-variant leading-relaxed opacity-80">
+                    Kumpulan rekaman suara berharga, mulai dari lantunan ayat suci yang menyejukkan hati hingga kajian mendalam dari para ulama terkemuka.
+                </p>
+</div>
+<!-- Filters & Search -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/15">
+<div class="flex flex-wrap gap-3">
+<button class="px-6 py-2.5 rounded-full bg-primary text-on-primary text-label-md font-bold shadow-lg shadow-primary/10">Semua</button>
+<button class="px-6 py-2.5 rounded-full bg-white border border-outline-variant/30 text-on-surface-variant hover:border-secondary transition-all text-label-md font-semibold">Murottal</button>
+<button class="px-6 py-2.5 rounded-full bg-white border border-outline-variant/30 text-on-surface-variant hover:border-secondary transition-all text-label-md font-semibold">Kajian</button>
+<button class="px-6 py-2.5 rounded-full bg-white border border-outline-variant/30 text-on-surface-variant hover:border-secondary transition-all text-label-md font-semibold">Podcast</button>
+<button class="px-6 py-2.5 rounded-full bg-white border border-outline-variant/30 text-on-surface-variant hover:border-secondary transition-all text-label-md font-semibold">Lainnya</button>
+</div>
+<div class="relative w-full md:w-80">
+<input class="w-full pl-12 pr-4 py-3 bg-white border-b border-outline-variant/30 focus:border-secondary focus:ring-0 transition-all outline-none text-sm font-medium" placeholder="Cari rekaman..." type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
+</div>
+</div>
+<!-- Audio List (Editorial Vertical Layout) -->
+<div class="grid gap-6">
+<!-- Audio Item 1 -->
+<div class="bg-surface-container-lowest p-6 md:p-8 rounded-xl flex flex-col md:flex-row gap-8 items-center border border-outline-variant/15 hover:border-secondary/20 transition-all group">
+<div class="relative w-full md:w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden bg-primary-container">
+<img class="w-full h-full object-cover opacity-60 mix-blend-overlay" data-alt="Close up of a decorative golden Arabic calligraphy on a deep emerald green background in soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9-F7EOARcAtAnU_T1RP3tP2guuFSoo1abKLDdBlNpQkhg9EHfSTLdT7lXTjCA3msZoY6cIXYTFkNK0nDh2Lbdv7Y7PTWD2128-xXcAO4eDLEHeGknlCvtgisrVrlbJ6PkPupNDW6TelVLe8oOyevmm4KVw6Ol740PNhp3Oo5BCaxCYefmODHbY-ov6jRU5NT9dq993lr936u6uP-CVn--3egSvkC0c1E0j4abDw036Blr1C0GP-Knte3umI0BWjmZ_xSYRe7ANa0D"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+</div>
+</div>
+<div class="flex-1 w-full">
+<div class="flex flex-col md:flex-row md:items-start justify-between mb-6">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-[10px] font-bold uppercase tracking-widest text-secondary px-2 py-0.5 bg-secondary-fixed/30 rounded">Murottal</span>
+<span class="text-label-md text-outline-variant">24 Sep 2023</span>
+</div>
+<h3 class="text-headline-md font-bold text-primary mb-1">Surah Al-Mulk: Lantunan Kedamaian</h3>
+<p class="text-body-md font-medium text-on-surface-variant/80">Syeikh Abdullah Al-Mathroud</p>
+</div>
+<button class="mt-4 md:mt-0 p-3 rounded-full hover:bg-surface-container-high transition-colors text-outline">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+<!-- Custom Audio Player -->
+<div class="flex flex-col md:flex-row items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-primary text-on-primary hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="text-xs font-bold text-outline">02:45 / 07:12</div>
+</div>
+<div class="flex-1 w-full h-1 relative">
+<input class="w-full h-1 bg-surface-container-high appearance-none cursor-pointer accent-primary rounded-full audio-progress" max="100" min="0" type="range" value="38"/>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline-variant text-xl">volume_up</span>
+<input class="w-16 h-1 bg-surface-container-high appearance-none cursor-pointer accent-primary rounded-full audio-progress" type="range"/>
+</div>
+<a class="flex items-center gap-2 px-4 py-2 bg-emerald-50 text-primary rounded-lg text-label-md font-bold hover:bg-emerald-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">download</span>
+                                    Unduh
+                                </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Audio Item 2 -->
+<div class="bg-surface-container-lowest p-6 md:p-8 rounded-xl flex flex-col md:flex-row gap-8 items-center border border-outline-variant/15 hover:border-secondary/20 transition-all group">
+<div class="relative w-full md:w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden bg-secondary-container/20">
+<img class="w-full h-full object-cover opacity-40 mix-blend-multiply" data-alt="Interior view of a modern library with warm wooden shelves and soft atmospheric lighting reflecting scholarly calm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMbTfjsEwbtsnNFEnzrIyvre19vw2pnXGU48AN0m_LjjIpFrGAXHBojw028J9JqokRVQPjTA__8DQPSiQQE9OA_hSQcoMDiI6Wvtv-pk3FHIJbSh_eetqq2ZTJT_wX7jzdMItju9-mG6aUsyvrmGasIBwN77HlBYXKIDyFSbv-ck51LLai9pqgYcl1iK_5aBWcXR24vE8fD5vhQ7O6rurcP5PD3CQjqs1riaytvzBHD55DDbaXfeLUP_OpSVAXWMAaN4JIUbhMjcPd"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-4xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</div>
+</div>
+<div class="flex-1 w-full">
+<div class="flex flex-col md:flex-row md:items-start justify-between mb-6">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary px-2 py-0.5 bg-primary-fixed/30 rounded">Kajian</span>
+<span class="text-label-md text-outline-variant">12 Okt 2023</span>
+</div>
+<h3 class="text-headline-md font-bold text-primary mb-1">Adab Penuntut Ilmu dalam Kitab Al-Hikam</h3>
+<p class="text-body-md font-medium text-on-surface-variant/80">Ustadz Dr. Ahmad Hidayat</p>
+</div>
+<button class="mt-4 md:mt-0 p-3 rounded-full hover:bg-surface-container-high transition-colors text-outline">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+<!-- Custom Audio Player -->
+<div class="flex flex-col md:flex-row items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-primary text-on-primary hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="text-xs font-bold text-outline">00:00 / 45:10</div>
+</div>
+<div class="flex-1 w-full h-1 relative">
+<input class="w-full h-1 bg-surface-container-high appearance-none cursor-pointer accent-primary rounded-full audio-progress" max="100" min="0" type="range" value="0"/>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline-variant text-xl">volume_up</span>
+<input class="w-16 h-1 bg-surface-container-high appearance-none cursor-pointer accent-primary rounded-full audio-progress" type="range"/>
+</div>
+<a class="flex items-center gap-2 px-4 py-2 bg-emerald-50 text-primary rounded-lg text-label-md font-bold hover:bg-emerald-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">download</span>
+                                    Unduh
+                                </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Audio Item 3 -->
+<div class="bg-surface-container-lowest p-6 md:p-8 rounded-xl flex flex-col md:flex-row gap-8 items-center border border-outline-variant/15 hover:border-secondary/20 transition-all group">
+<div class="relative w-full md:w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover opacity-60" data-alt="Vintage microphone in a dark studio setting with warm moody spotlight highlighting metallic textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHHlAwul8weZ-gsPwOUVEB4D_BoDvqO6RdZon4eyE1inZ_W1QRszceNt3_6p2mCs0GSJuVrTu-WgMx_qnX4q8cNS692OamWR3QS-hhWZXXOlECbPJm_TLuUvJq2yBtao0fAvkTFSZvrUHFvRWYTn2BP2OYz6X6Qm7z61yjrP1IQGV37QqdYKcWXbp0INoYt2kmyVfyyQr4quo6-9BWYuXDlAVop3LDYTCQLmwGSWH7lLg9BYarvmsmVnx2sCkpe2NO2mzNMPQ-cpvo"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-4xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">mic_external_on</span>
+</div>
+</div>
+<div class="flex-1 w-full">
+<div class="flex flex-col md:flex-row md:items-start justify-between mb-6">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-secondary-fixed-variant px-2 py-0.5 bg-secondary-fixed/50 rounded">Podcast</span>
+<span class="text-label-md text-outline-variant">02 Nov 2023</span>
+</div>
+<h3 class="text-headline-md font-bold text-primary mb-1">Refleksi Sejarah: Islam di Andalusia</h3>
+<p class="text-body-md font-medium text-on-surface-variant/80">Tim Riset Sacred Archive</p>
+</div>
+<button class="mt-4 md:mt-0 p-3 rounded-full hover:bg-surface-container-high transition-colors text-outline">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+<!-- Custom Audio Player -->
+<div class="flex flex-col md:flex-row items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-primary text-on-primary hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<div class="text-xs font-bold text-outline">18:12 / 32:00</div>
+</div>
+<div class="flex-1 w-full h-1 relative">
+<input class="w-full h-1 bg-surface-container-high appearance-none cursor-pointer accent-primary rounded-full audio-progress" max="100" min="0" type="range" value="56"/>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline-variant text-xl">volume_up</span>
+<input class="w-16 h-1 bg-surface-container-high appearance-none cursor-pointer accent-primary rounded-full audio-progress" type="range"/>
+</div>
+<a class="flex items-center gap-2 px-4 py-2 bg-emerald-50 text-primary rounded-lg text-label-md font-bold hover:bg-emerald-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">download</span>
+                                    Unduh
+                                </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-16 flex justify-center items-center gap-4">
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-outline hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-lg bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 rounded-lg hover:bg-surface-container-high transition-colors font-semibold">2</button>
+<button class="w-10 h-10 rounded-lg hover:bg-surface-container-high transition-colors font-semibold">3</button>
+<span class="flex items-center px-2">...</span>
+<button class="w-10 h-10 rounded-lg hover:bg-surface-container-high transition-colors font-semibold">12</button>
+</div>
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-outline hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-white dark:bg-emerald-950 w-full border-t border-emerald-100/10 mt-20">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-10 w-full max-w-7xl mx-auto">
+<div class="mb-6 md:mb-0">
+<p class="font-headline font-bold text-emerald-800 mb-2">Sacred Archive Digital Library</p>
+<p class="font-body text-xs leading-relaxed opacity-80 max-w-xs text-on-surface">
+                    © 2024 Sacred Archive Digital Library. Dedicated to the preservation of Islamic Heritage.
+                </p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-emerald-800/60 dark:text-emerald-200/60 hover:text-amber-500 transition-colors text-xs font-semibold" href="#">About the Archive</a>
+<a class="text-emerald-800/60 dark:text-emerald-200/60 hover:text-amber-500 transition-colors text-xs font-semibold" href="#">Usage Policy</a>
+<a class="text-emerald-800/60 dark:text-emerald-200/60 hover:text-amber-500 transition-colors text-xs font-semibold" href="#">Contribution Guide</a>
+<a class="text-emerald-800/60 dark:text-emerald-200/60 hover:text-amber-500 transition-colors text-xs font-semibold" href="#">Contact Librarian</a>
+</div>
+</div>
+</footer>
+</body></html>

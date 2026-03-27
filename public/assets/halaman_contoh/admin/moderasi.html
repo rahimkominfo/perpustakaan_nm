@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Moderasi Tulisan | Jami Nailul Maram</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-dim": "#d3daef",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#6ffbbe",
+                        "surface-variant": "#dce2f7",
+                        "surface": "#f9f9ff",
+                        "primary-fixed": "#b0f0d6",
+                        "outline": "#707974",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#141b2b",
+                        "inverse-surface": "#293040",
+                        "inverse-primary": "#95d3ba",
+                        "secondary-fixed-dim": "#eec058",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#795900",
+                        "on-surface-variant": "#404944",
+                        "tertiary-container": "#004f34",
+                        "primary": "#003527",
+                        "on-primary-fixed": "#002117",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#261a00",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-error": "#ffffff",
+                        "on-background": "#141b2b",
+                        "background": "#f9f9ff",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#fece65",
+                        "on-primary-fixed-variant": "#0b513d",
+                        "surface-container-low": "#f1f3ff",
+                        "surface-bright": "#f9f9ff",
+                        "primary-container": "#064e3b",
+                        "tertiary": "#003623",
+                        "primary-fixed-dim": "#95d3ba",
+                        "on-primary-container": "#80bea6",
+                        "surface-container": "#e9edff",
+                        "secondary-fixed": "#ffdf9f",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#002113",
+                        "surface-container-highest": "#dce2f7",
+                        "on-tertiary-container": "#31c98f",
+                        "surface-tint": "#2b6954",
+                        "surface-container-high": "#e1e8fd",
+                        "outline-variant": "#bfc9c3",
+                        "inverse-on-surface": "#edf0ff",
+                        "on-secondary-container": "#755700",
+                        "on-error-container": "#93000a"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-nav {
+            background: rgba(249, 249, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-72 border-r border-emerald-800/30 bg-emerald-950 flex flex-col py-6 space-y-2 z-50">
+<div class="px-8 mb-10">
+<div class="flex items-center space-x-3 mb-2">
+<div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="auto_stories">auto_stories</span>
+</div>
+<div class="flex flex-col">
+<span class="text-lg font-bold text-white tracking-tight leading-none">Jami Nailul Maram</span>
+<span class="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold mt-1">Digital Archive Admin</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active state: Moderation -->
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-4 py-3 mx-2 hover:bg-emerald-900/50 hover:translate-x-1 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-bold tracking-tight">Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 bg-emerald-900 text-yellow-500 rounded-lg px-4 py-3 mx-2 ring-1 ring-yellow-500/50 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="gavel" style="font-variation-settings: 'FILL' 1;">gavel</span>
+<span class="font-bold tracking-tight">Moderation</span>
+</a>
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-4 py-3 mx-2 hover:bg-emerald-900/50 hover:translate-x-1 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-bold tracking-tight">Book Catalog</span>
+</a>
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-4 py-3 mx-2 hover:bg-emerald-900/50 hover:translate-x-1 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+<span class="font-bold tracking-tight">Image Gallery</span>
+</a>
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-4 py-3 mx-2 hover:bg-emerald-900/50 hover:translate-x-1 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="movie">movie</span>
+<span class="font-bold tracking-tight">Video Gallery</span>
+</a>
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-4 py-3 mx-2 hover:bg-emerald-900/50 hover:translate-x-1 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="audiotrack">audiotrack</span>
+<span class="font-bold tracking-tight">Audio Gallery</span>
+</a>
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-4 py-3 mx-2 hover:bg-emerald-900/50 hover:translate-x-1 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-bold tracking-tight">User Management</span>
+</a>
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-4 py-3 mx-2 hover:bg-emerald-900/50 hover:translate-x-1 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-bold tracking-tight">Settings</span>
+</a>
+</nav>
+<div class="px-6 py-4">
+<button class="w-full bg-secondary-container text-on-secondary-container py-3 rounded-xl font-bold flex items-center justify-center space-x-2 hover:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span>Add New Resource</span>
+</button>
+</div>
+<div class="mt-auto border-t border-emerald-800/30 pt-4 pb-2">
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-4 py-3 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-bold tracking-tight">Support</span>
+</a>
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-4 py-3 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-bold tracking-tight">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-72 flex-1 relative bg-surface">
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md flex justify-between items-center w-full px-12 py-6">
+<div>
+<h1 class="text-3xl font-extrabold tracking-tight text-emerald-950 font-headline">Moderasi Tulisan</h1>
+<p class="text-on-surface-variant body-md mt-1">Review and manage recent digital contributions.</p>
+</div>
+<div class="flex items-center space-x-6">
+<div class="flex items-center bg-surface-container-low rounded-full px-4 py-2 ring-1 ring-outline-variant/10">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64 placeholder-outline" placeholder="Search moderation tasks..." type="text"/>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-emerald-900 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center space-x-3">
+<img alt="Admin Avatar" class="w-10 h-10 rounded-full object-cover border-2 border-secondary/20" data-alt="close-up portrait of a professional middle-aged man with a clean beard wearing a professional suit in a brightly lit modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxmLDMdOM1Slz12xntqT-kMJRgniBXFtzV-EkdHJO4S5KEw-w0apteMOJnEPa9zkNup-Bof2C4QaXLw4w5LE5dKdFM7X4X3ozNeROVBJ-dLSCqlGHbRm6v9QOhNFxs3OBMCZt4L66AJjkT4jBIY0P4EXwQMKggO1lJdw4NvUaOt-7aUPR78RIaJdVO5CJGxjIMUreDpNskY-sIks-ohJ-eR8YB6y47t7c1IVZqFl6wLCKi65AwazJXT7H_grvOJCfeVgZFxG0qZsr-"/>
+<span class="font-bold text-emerald-900">Admin Maram</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Stats Overview (Asymmetric Layout) -->
+<div class="px-12 py-8 grid grid-cols-12 gap-8">
+<div class="col-span-8 bg-primary rounded-2xl p-8 relative overflow-hidden flex flex-col justify-between min-h-[220px]">
+<div class="z-10">
+<h3 class="text-secondary-fixed text-sm font-bold tracking-widest uppercase mb-2">Priority Task</h3>
+<h2 class="text-white text-3xl font-bold font-headline leading-tight max-w-md">You have 14 pending submissions requiring immediate review.</h2>
+</div>
+<div class="z-10 flex items-center space-x-4">
+<button class="bg-secondary-container text-on-secondary-container px-6 py-2.5 rounded-lg font-bold text-sm hover:scale-95 transition-transform">Start Reviewing</button>
+<span class="text-primary-fixed text-sm font-medium">Last active: 2 hours ago</span>
+</div>
+<!-- Background Pattern -->
+<div class="absolute top-0 right-0 w-64 h-full opacity-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[180px]" data-icon="pattern">pattern</span>
+</div>
+</div>
+<div class="col-span-4 bg-surface-container-low rounded-2xl p-8 flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-secondary text-5xl mb-4" data-icon="verified_user">verified_user</span>
+<span class="text-on-surface font-headline text-4xl font-extrabold">128</span>
+<span class="text-on-surface-variant text-sm font-medium mt-1">Approved This Month</span>
+<div class="mt-4 w-full h-1.5 bg-outline-variant/20 rounded-full overflow-hidden">
+<div class="bg-secondary w-[78%] h-full rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Moderation Table Container -->
+<div class="px-12 pb-24">
+<div class="bg-surface-container-lowest rounded-2xl ring-1 ring-outline-variant/10 overflow-hidden">
+<div class="px-8 py-6 border-b border-outline-variant/10 flex justify-between items-center">
+<h3 class="font-headline font-bold text-lg text-emerald-950">Pending Submissions</h3>
+<div class="flex items-center space-x-3">
+<button class="flex items-center space-x-2 text-sm font-bold text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+<span>Filter</span>
+</button>
+<button class="flex items-center space-x-2 text-sm font-bold text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="sort">sort</span>
+<span>Sort By Date</span>
+</button>
+</div>
+</div>
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-8 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant/70">Title</th>
+<th class="px-8 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant/70">Author</th>
+<th class="px-8 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant/70">Type</th>
+<th class="px-8 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant/70">Date</th>
+<th class="px-8 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant/70">Status</th>
+<th class="px-8 py-4 text-xs font-bold uppercase tracking-wider text-on-surface-variant/70 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-emerald-950 text-sm">Tafsir Surah Al-Kahf Modern</span>
+<span class="text-xs text-on-surface-variant mt-0.5">Category: Theology</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-[10px] flex items-center justify-center text-on-primary-container font-bold">AZ</div>
+<span class="text-sm font-medium">Ahmad Zaki</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-2 py-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded uppercase tracking-tighter">Article</span>
+</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant">Oct 24, 2023</td>
+<td class="px-8 py-5">
+<span class="flex items-center space-x-1.5 text-secondary font-bold text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Pending</span>
+</span>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end space-x-2">
+<button class="p-2 hover:bg-surface-container-high rounded-lg text-emerald-900 transition-colors" title="Preview">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="p-2 hover:bg-emerald-50 rounded-lg text-emerald-700 transition-colors" title="Approve">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</button>
+<button class="p-2 hover:bg-error-container/20 rounded-lg text-error transition-colors" title="Reject">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-emerald-950 text-sm">Sejarah Masjid Nabawi (Vol. II)</span>
+<span class="text-xs text-on-surface-variant mt-0.5">Category: History</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-full bg-secondary-container text-[10px] flex items-center justify-center text-on-secondary-container font-bold">SM</div>
+<span class="text-sm font-medium">Siti Maryam</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-2 py-1 bg-surface-container-high text-primary text-[10px] font-bold rounded uppercase tracking-tighter">PDF</span>
+</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant">Oct 23, 2023</td>
+<td class="px-8 py-5">
+<span class="flex items-center space-x-1.5 text-secondary font-bold text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Pending</span>
+</span>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end space-x-2">
+<button class="p-2 hover:bg-surface-container-high rounded-lg text-emerald-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="p-2 hover:bg-emerald-50 rounded-lg text-emerald-700 transition-colors">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</button>
+<button class="p-2 hover:bg-error-container/20 rounded-lg text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-emerald-950 text-sm">Adab Menuntut Ilmu dalam Islam</span>
+<span class="text-xs text-on-surface-variant mt-0.5">Category: Ethics</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed-dim text-[10px] flex items-center justify-center text-on-tertiary-fixed font-bold">FR</div>
+<span class="text-sm font-medium">Fahri Ramadhan</span>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="px-2 py-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded uppercase tracking-tighter">Article</span>
+</td>
+<td class="px-8 py-5 text-sm text-on-surface-variant">Oct 22, 2023</td>
+<td class="px-8 py-5">
+<span class="flex items-center space-x-1.5 text-secondary font-bold text-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Pending</span>
+</span>
+</td>
+<td class="px-8 py-5 text-right">
+<div class="flex items-center justify-end space-x-2">
+<button class="p-2 hover:bg-surface-container-high rounded-lg text-emerald-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="p-2 hover:bg-emerald-50 rounded-lg text-emerald-700 transition-colors">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</button>
+<button class="p-2 hover:bg-error-container/20 rounded-lg text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="px-8 py-4 bg-surface-container-low/30 flex justify-between items-center text-xs font-bold text-on-surface-variant">
+<span>Showing 1-3 of 14 submissions</span>
+<div class="flex items-center space-x-4">
+<button class="hover:text-primary disabled:opacity-30" disabled="">Previous</button>
+<div class="flex items-center space-x-2">
+<span class="w-6 h-6 flex items-center justify-center bg-primary text-white rounded">1</span>
+<span class="w-6 h-6 flex items-center justify-center hover:bg-surface-container-high rounded transition-colors cursor-pointer">2</span>
+<span class="w-6 h-6 flex items-center justify-center hover:bg-surface-container-high rounded transition-colors cursor-pointer">3</span>
+</div>
+<button class="hover:text-primary">Next</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Preview Modal Mockup (Positioned absolute for display) -->
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-primary/40 backdrop-blur-sm">
+<div class="bg-surface-container-lowest w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden ring-1 ring-emerald-900/10">
+<div class="px-8 py-6 border-b border-outline-variant/10 flex justify-between items-start">
+<div>
+<span class="text-[10px] uppercase tracking-widest text-secondary font-bold">Content Preview</span>
+<h2 class="text-2xl font-extrabold text-emerald-950 font-headline mt-1">Tafsir Surah Al-Kahf Modern</h2>
+<div class="flex items-center mt-2 space-x-3">
+<span class="text-xs text-on-surface-variant font-medium">By <span class="text-emerald-900 font-bold">Ahmad Zaki</span></span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="text-xs text-on-surface-variant font-medium">Article • 1,240 Words</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="p-8 h-96 overflow-y-auto bg-surface-container-low/20 body-md text-on-surface leading-relaxed">
+<p class="mb-4">
+                        Surah Al-Kahf, salah satu surah yang paling sering dibaca setiap hari Jumat, memiliki kedalaman filosofis yang luar biasa bagi umat Muslim di era modern. Esensi dari kisah Ashabul Kahf bukan sekadar pelarian fisik, melainkan pelarian spiritual dari kebisingan dunia yang materialistik...
+                    </p>
+<p class="mb-4">
+                        Dalam tafsir ini, kita akan mengeksplorasi empat cobaan utama yang disebutkan dalam surah tersebut: Cobaan Iman, Cobaan Harta, Cobaan Ilmu, dan Cobaan Kekuasaan. Bagaimana cobaan-cobaan ini termanifestasi dalam teknologi digital dan struktur sosial abad ke-21?
+                    </p>
+<div class="my-6 p-6 bg-white border-l-4 border-secondary italic text-emerald-900">
+                        "Teknologi bukanlah musuh iman, melainkan cermin yang menunjukkan sejauh mana kemandirian spiritual kita di hadapan alat yang kita ciptakan sendiri."
+                    </div>
+<p>
+                        Kisah Nabi Musa dan Khidir AS mengajarkan kita tentang ketidaktahuan manusia di hadapan skenario ilahi. Di era big data, di mana kita merasa bisa memprediksi segalanya, kerendahhatian intelektual menjadi semakin relevan...
+                    </p>
+</div>
+<div class="px-8 py-6 bg-surface-container-low flex justify-between items-center">
+<div class="flex items-center space-x-4">
+<button class="bg-error text-white px-6 py-2.5 rounded-lg font-bold text-sm hover:opacity-90 transition-opacity">Reject Submssion</button>
+<button class="bg-primary text-white px-6 py-2.5 rounded-lg font-bold text-sm hover:opacity-90 transition-opacity">Approve Submission</button>
+</div>
+<button class="text-on-surface-variant font-bold text-sm hover:text-emerald-900">Request Revision</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Decoration -->
+<div class="fixed bottom-8 right-8 pointer-events-none opacity-20">
+<span class="material-symbols-outlined text-[120px] text-emerald-900" data-icon="menu_book">menu_book</span>
+</div>
+</body></html>

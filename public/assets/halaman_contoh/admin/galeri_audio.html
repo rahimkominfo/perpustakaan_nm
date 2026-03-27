@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sacred Archive Admin - Audio Gallery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-background": "#141b2b",
+                        "on-secondary-fixed": "#261a00",
+                        "secondary-fixed-dim": "#eec058",
+                        "primary-container": "#064e3b",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "on-tertiary-container": "#31c98f",
+                        "surface-tint": "#2b6954",
+                        "inverse-on-surface": "#edf0ff",
+                        "tertiary": "#003623",
+                        "inverse-primary": "#95d3ba",
+                        "tertiary-container": "#004f34",
+                        "on-tertiary-fixed": "#002113",
+                        "inverse-surface": "#293040",
+                        "outline-variant": "#bfc9c3",
+                        "primary": "#003527",
+                        "surface-container": "#e9edff",
+                        "primary-fixed": "#b0f0d6",
+                        "surface-container-high": "#e1e8fd",
+                        "surface-variant": "#dce2f7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface-bright": "#f9f9ff",
+                        "on-surface": "#141b2b",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "outline": "#707974",
+                        "on-primary-fixed": "#002117",
+                        "surface-dim": "#d3daef",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "background": "#f9f9ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f1f3ff",
+                        "secondary-fixed": "#ffdf9f",
+                        "on-primary-fixed-variant": "#0b513d",
+                        "secondary-container": "#fece65",
+                        "secondary": "#795900",
+                        "on-primary-container": "#80bea6",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#755700",
+                        "surface": "#f9f9ff",
+                        "primary-fixed-dim": "#95d3ba",
+                        "on-surface-variant": "#404944",
+                        "surface-container-highest": "#dce2f7"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pattern-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l2.598 15h15l-12.144 8.82L40.402 38.82 30 30l-10.402 8.82 5.004-15L12.458 15h15L30 0z' fill='%232b6954' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r border-slate-100 bg-slate-50 flex flex-col h-full py-6 z-50">
+<div class="px-6 mb-10">
+<h1 class="font-headline font-bold text-lg text-emerald-950">Library Admin</h1>
+<p class="text-xs text-slate-500 font-medium">Media Management</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-inter text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+<span class="font-inter text-sm font-medium">Image Gallery</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="movie">movie</span>
+<span class="font-inter text-sm font-medium">Video Gallery</span>
+</a>
+<!-- Active Tab: Audio Gallery -->
+<a class="flex items-center gap-3 px-4 py-3 text-emerald-900 font-bold border-r-4 border-amber-400 bg-white" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-inter text-sm font-medium">Audio Gallery</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-1 pt-6 border-t border-slate-100">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-inter text-sm font-medium">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-100 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-inter text-sm font-medium">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen relative pattern-overlay">
+<!-- Top Navigation Bar -->
+<header class="w-full sticky top-0 z-40 bg-white/80 backdrop-blur-xl shadow-sm h-16 flex justify-between items-center px-8">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold tracking-tighter text-emerald-900">Sacred Archive Admin</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-headline text-sm font-semibold tracking-tight text-slate-500 hover:text-emerald-900 transition-colors" href="#">Analytics</a>
+<a class="font-headline text-sm font-semibold tracking-tight text-slate-500 hover:text-emerald-900 transition-colors" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-emerald-50 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-emerald-50 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/20">
+<img alt="Admin Profile" class="w-full h-full object-cover" data-alt="Close-up professional portrait of a male administrator in a clean modern office setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwybBewI5DEfN7vqdNk0rBN-FiOg_siqBOB4LP0e3tv-Gs17hOnKSO0s2iqykRgiGGuFMyib4ZaYXYpx0rDqPwt0HCzgFG3P6yOJFquOnVM3OErxkeek9UspMzB8C41w6tbwDLYAAsO-wM-5M8ciKhRPk_AF-Tv_DdTgfVFuXPuXlqeKKplrUgi79nAcwlH-YG02EpUMiEPBzXVcuIrIfx2YwB7f3bf1IWPV2EKpyLknclOG1nzksNjpe2P4T47OPu2czlix-RKwlo"/>
+</div>
+</div>
+</header>
+<!-- Page Header Section -->
+<div class="px-12 py-12 flex justify-between items-end">
+<div>
+<h2 class="font-headline text-3xl font-extrabold tracking-tight text-on-background mb-2">Manajemen Galeri Audio</h2>
+<p class="text-on-surface-variant max-w-lg">Kelola koleksi rekaman audio, ceramah, dan dokumentasi sejarah dalam format digital kualitas tinggi.</p>
+</div>
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-6 py-3 rounded-md flex items-center gap-2 font-label font-semibold shadow-sm hover:shadow-md transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="upload">upload</span>
+                Upload Audio
+            </button>
+</div>
+<!-- Audio Content Management Section -->
+<div class="px-12 pb-24">
+<!-- Filtering & Search Shell -->
+<div class="bg-surface-container-low rounded-xl p-6 mb-8 flex flex-col md:flex-row gap-4 items-center justify-between border-b border-transparent">
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-secondary transition-all pl-10 py-2 text-sm" placeholder="Cari judul atau narasumber..." type="text"/>
+</div>
+<div class="flex gap-4">
+<select class="bg-white border-none rounded-md text-sm px-4 py-2 text-on-surface-variant focus:ring-secondary/20 shadow-sm">
+<option>Semua Kategori</option>
+<option>Ceramah Sejarah</option>
+<option>Pembacaan Naskah</option>
+<option>Dokumentasi Lisan</option>
+</select>
+<button class="p-2 border border-outline-variant/30 rounded-md hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Asymmetric Grid for Audio Items -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Audio Item Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 flex flex-col gap-6 shadow-sm border border-transparent hover:border-outline-variant/10 transition-all group">
+<div class="flex items-start justify-between">
+<div class="flex gap-5">
+<div class="w-20 h-20 rounded-lg bg-primary overflow-hidden shrink-0 shadow-lg relative">
+<img alt="Audio Thumbnail" class="w-full h-full object-cover opacity-60" data-alt="Close-up of a vintage microphone in a professional recording studio with warm ambient lighting and bokeh background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFFp0Mw-QYPeBIYnB1V_fOXdvM1ccOYDinZ9rBVoSg_z1K5tcGoIUpdQSrigmts7A2-94Lhagy_EGQD6MLfUFbRgkVI6jMby5L-azEVsxR23ZukOI8_qI_VSmac-DiJmAsHnB1WcY3xuLCH7TMnbHvJwhitObtoUZtWVGufqn7r-Ryd263g9gSrXg8E-iFy1P1q3ceCOAGUjbAI6jmKuifUbd0yU29xN4hsB0FKv0CrfHyRPAgqTlSlNB79MUuOh_1AbNsuTUx74xO"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-amber-400 text-3xl" data-icon="music_note" style="font-variation-settings: 'FILL' 1;">music_note</span>
+</div>
+</div>
+<div>
+<span class="text-[10px] uppercase tracking-widest font-bold text-secondary mb-1 block">Ceramah Sejarah</span>
+<h3 class="font-headline font-bold text-lg text-emerald-950 leading-tight mb-1">Misteri Manuskrip Laut Mati</h3>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+                                    Prof. Dr. Ahmad Hamzah
+                                </p>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<button class="p-2 hover:bg-slate-100 rounded-md transition-colors text-slate-400 hover:text-emerald-900">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-red-50 rounded-md transition-colors text-slate-400 hover:text-red-600">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Mini Player Preview -->
+<div class="bg-surface-container-low rounded-lg px-4 py-3 flex items-center gap-4">
+<button class="w-10 h-10 rounded-full bg-emerald-900 text-amber-400 flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex-1">
+<div class="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+<div class="h-full bg-amber-400 w-1/3"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[10px] font-mono font-medium text-slate-500 tracking-tighter">12:45</span>
+<span class="text-[10px] font-mono font-medium text-slate-500 tracking-tighter">45:00</span>
+</div>
+</div>
+<div class="text-[10px] font-bold text-slate-400 border border-slate-200 px-2 py-1 rounded">
+                            48kHz / 320kbps
+                        </div>
+</div>
+</div>
+<!-- Audio Item Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 flex flex-col gap-6 shadow-sm border border-transparent hover:border-outline-variant/10 transition-all group">
+<div class="flex items-start justify-between">
+<div class="flex gap-5">
+<div class="w-20 h-20 rounded-lg bg-primary overflow-hidden shrink-0 shadow-lg relative">
+<img alt="Audio Thumbnail" class="w-full h-full object-cover opacity-60" data-alt="Interior of a historic library with rows of ancient books and warm golden sunlight streaming through tall windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuO8KHTqNhFf6iamOaLTU4nKB5mB2w1zk8oB0q659l_wDaPIwcRT79hojkJl7X0r5eykGhoAyY3lKFs1vqV8943hWTuqxtO70tqEA0I7ia9BYhzXjGmv9h1tBM8MPbOyILFg72J6AVGNTQPm3AK3MfprsikKl-dpfOtvNoVDoaJwkNpfLsacSKdtC74yR4nxWriued7CuSfjmCmy7AZgsLZue8c-kfu0PNv4xO7jY6KhSaeWKYCqml3Xf9Wbo2dbw0MV_DW28_DaJR"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-amber-400 text-3xl" data-icon="mic" style="font-variation-settings: 'FILL' 1;">mic</span>
+</div>
+</div>
+<div>
+<span class="text-[10px] uppercase tracking-widest font-bold text-secondary mb-1 block">Dokumentasi Lisan</span>
+<h3 class="font-headline font-bold text-lg text-emerald-950 leading-tight mb-1">Narasi Perang Diponegoro</h3>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+                                    K.H. Munawar Syafi'i
+                                </p>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<button class="p-2 hover:bg-slate-100 rounded-md transition-colors text-slate-400 hover:text-emerald-900">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-red-50 rounded-md transition-colors text-slate-400 hover:text-red-600">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Mini Player Preview -->
+<div class="bg-surface-container-low rounded-lg px-4 py-3 flex items-center gap-4">
+<button class="w-10 h-10 rounded-full bg-emerald-900 text-amber-400 flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex-1">
+<div class="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+<div class="h-full bg-amber-400 w-0"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[10px] font-mono font-medium text-slate-500 tracking-tighter">00:00</span>
+<span class="text-[10px] font-mono font-medium text-slate-500 tracking-tighter">28:15</span>
+</div>
+</div>
+<div class="text-[10px] font-bold text-slate-400 border border-slate-200 px-2 py-1 rounded">
+                            44kHz / 192kbps
+                        </div>
+</div>
+</div>
+<!-- Audio Item Card 3 (Asymmetric variation) -->
+<div class="bg-surface-container-lowest rounded-xl p-6 flex flex-col gap-6 shadow-sm border border-transparent hover:border-outline-variant/10 transition-all group lg:col-span-2">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex gap-5 items-center">
+<div class="w-16 h-16 rounded-lg bg-emerald-900 overflow-hidden shrink-0 flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-amber-400 text-2xl" data-icon="spatial_audio_off" style="font-variation-settings: 'FILL' 1;">spatial_audio_off</span>
+</div>
+<div>
+<span class="text-[10px] uppercase tracking-widest font-bold text-secondary mb-1 block">Arsip Eksklusif</span>
+<h3 class="font-headline font-bold text-lg text-emerald-950 leading-tight">Rekaman Sidang Komite Penyelamat Warisan</h3>
+<p class="text-xs text-on-surface-variant mt-1">Durasi: 01:24:10 • Format: WAV Lossless • Ukuran: 840MB</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User avatar 1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0Q0gN2Acp9loJsbyj4tm-thozDm_kRBIkxGl4FgjSgP86AUZPMAwbFPX2Kf_muPgN8M42WbzUbzy4nqkC1jwv2Rq-6wnv9sCuMfGsKN3EAwvERjZ5-1-OpqbnhBXkXxYzoIuR6_kF4Y9clJy1RbjtZm3669OH6VCDlqeSZURQK4i4jMu_gpas41PKZoejrXIVcn1BpBYU4MMdyDCcB4G1k8s7Rid3Hyhj4sP6IJNRGX0UqBlcvXh806bnC7vwSiEsC-0Iz1Ek4uvk"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-slate-300 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User avatar 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0RV1cIX3ma-JfvELv49_AiCTwFRKe5-gDkESY3HV31kmPJh0EodrAF5vMXnYMuEaCgsxMwkXVcOvoiiYLIMknBNCyikiyq-lOZaWrMnthmQdAnL6TYKW0uz1ff8j2JooNZd1fj-6r5tj71B06v4tyd8h0UpK6Ms_0wzPKhe56n3cxQDdQbbBpCNvk1oewl0en9OawwL2u8Ez8A1fQJ5NCBo9H_je9MufofeWSegDuMPaUBdtdgEpT4fM2mZPMRSVMvK7NiDd7fwZS"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-emerald-100 flex items-center justify-center text-[10px] font-bold text-emerald-900">+3</div>
+</div>
+<span class="text-xs font-medium text-slate-500">Editor Aktif</span>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<button class="bg-white border border-outline-variant text-emerald-900 font-label text-xs font-bold py-2 px-4 rounded-md hover:bg-emerald-50 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+                                Lihat Detail
+                            </button>
+</div>
+</div>
+</div>
+<!-- Audio Item Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 flex flex-col gap-6 shadow-sm border border-transparent hover:border-outline-variant/10 transition-all group">
+<div class="flex items-start justify-between">
+<div class="flex gap-5">
+<div class="w-20 h-20 rounded-lg bg-primary overflow-hidden shrink-0 shadow-lg relative">
+<img alt="Audio Thumbnail" class="w-full h-full object-cover opacity-60" data-alt="Abstract smooth gradient texture with deep emerald and soft gold tones, professional and elegant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVDGyWUkh3NVInNSlAipm89zXD-ias2LNcFlhP251EpZ7IJlHGl_0eskBGtpFRiPPB3RynFFTvccxba8qc9AvGKUcpJdjUuct-gG9GTD5TmJkp3o1aUb6nwZmrwOw8vat_7Rb5P2ctr5ag7Q9Kd9wOgqTZrKx3Rjxwo1k7zYCuE5PS0LH5vGM8Fp2SFLpZQe1SMxNQ02vOa4rvJq3ENqXTU63TX-9IwVyEEmbWAn9-OUy-om4uUFfSG2P71xVYBeaWJ1I22Xc7q6tK"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-amber-400 text-3xl" data-icon="podcasts" style="font-variation-settings: 'FILL' 1;">podcasts</span>
+</div>
+</div>
+<div>
+<span class="text-[10px] uppercase tracking-widest font-bold text-secondary mb-1 block">Podcast Mingguan</span>
+<h3 class="font-headline font-bold text-lg text-emerald-950 leading-tight mb-1">Bincang Budaya: Wayang &amp; Islam</h3>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+                                    Moderator: Sarah Amalia
+                                </p>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<button class="p-2 hover:bg-slate-100 rounded-md transition-colors text-slate-400 hover:text-emerald-900">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-red-50 rounded-md transition-colors text-slate-400 hover:text-red-600">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Mini Player Preview -->
+<div class="bg-surface-container-low rounded-lg px-4 py-3 flex items-center gap-4">
+<button class="w-10 h-10 rounded-full bg-emerald-900 text-amber-400 flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex-1">
+<div class="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+<div class="h-full bg-amber-400 w-0"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[10px] font-mono font-medium text-slate-500 tracking-tighter">00:00</span>
+<span class="text-[10px] font-mono font-medium text-slate-500 tracking-tighter">35:12</span>
+</div>
+</div>
+<div class="text-[10px] font-bold text-slate-400 border border-slate-200 px-2 py-1 rounded">
+                            44kHz / 128kbps
+                        </div>
+</div>
+</div>
+</div>
+<!-- Pagination Shell -->
+<div class="mt-12 flex items-center justify-between border-t border-slate-100 pt-8">
+<span class="text-sm text-slate-500">Menampilkan 1-4 dari 42 file audio</span>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-md border border-outline-variant/30 text-slate-400 hover:bg-white transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-md bg-emerald-900 text-white font-bold text-sm">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-md border border-outline-variant/30 text-slate-600 hover:bg-white transition-all text-sm">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-md border border-outline-variant/30 text-slate-600 hover:bg-white transition-all text-sm">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-md border border-outline-variant/30 text-slate-400 hover:bg-white transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

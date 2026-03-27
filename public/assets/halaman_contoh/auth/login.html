@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | Sacred Archive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-container": "#e9edff",
+                "background": "#f9f9ff",
+                "outline": "#707974",
+                "on-tertiary-fixed": "#002113",
+                "on-error": "#ffffff",
+                "primary-fixed-dim": "#95d3ba",
+                "error": "#ba1a1a",
+                "on-background": "#141b2b",
+                "primary-container": "#064e3b",
+                "on-surface-variant": "#404944",
+                "secondary-fixed-dim": "#eec058",
+                "surface-bright": "#f9f9ff",
+                "on-primary": "#ffffff",
+                "surface-tint": "#2b6954",
+                "on-secondary": "#ffffff",
+                "tertiary-fixed": "#6ffbbe",
+                "surface-container-highest": "#dce2f7",
+                "inverse-primary": "#95d3ba",
+                "inverse-on-surface": "#edf0ff",
+                "secondary-container": "#fece65",
+                "surface-dim": "#d3daef",
+                "surface-container-lowest": "#ffffff",
+                "on-error-container": "#93000a",
+                "tertiary": "#003623",
+                "tertiary-container": "#004f34",
+                "surface": "#f9f9ff",
+                "on-tertiary": "#ffffff",
+                "on-tertiary-fixed-variant": "#005236",
+                "outline-variant": "#bfc9c3",
+                "surface-variant": "#dce2f7",
+                "on-primary-fixed-variant": "#0b513d",
+                "on-tertiary-container": "#31c98f",
+                "surface-container-low": "#f1f3ff",
+                "primary-fixed": "#b0f0d6",
+                "on-primary-container": "#80bea6",
+                "on-surface": "#141b2b",
+                "error-container": "#ffdad6",
+                "surface-container-high": "#e1e8fd",
+                "on-primary-fixed": "#002117",
+                "on-secondary-fixed-variant": "#5b4300",
+                "on-secondary-fixed": "#261a00",
+                "primary": "#003527",
+                "secondary-fixed": "#ffdf9f",
+                "inverse-surface": "#293040",
+                "tertiary-fixed-dim": "#4edea3",
+                "secondary": "#795900",
+                "on-secondary-container": "#755700"
+              },
+              fontFamily: {
+                "headline": ["Plus Jakarta Sans"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .islamic-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l2.5 7.5L40 10l-7.5 2.5L30 20l-2.5-7.5L20 10l7.5-2.5L30 0zm0 40l2.5 7.5L40 50l-7.5 2.5L30 60l-2.5-7.5L20 50l7.5-2.5L30 40zM0 30l7.5 2.5L10 40l2.5-7.5L20 30l-7.5-2.5L10 20l-2.5 7.5L0 30zm40 0l7.5 2.5L50 40l2.5-7.5L60 30l-7.5-2.5L50 20l-2.5 7.5L40 30z' fill='%232b6954' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-background overflow-x-hidden">
+<!-- Subtle Pattern Overlay -->
+<div class="fixed inset-0 islamic-pattern pointer-events-none z-0"></div>
+<main class="relative z-10 min-h-screen flex flex-col items-center justify-center p-6 md:p-12">
+<!-- Brand Identity Container -->
+<div class="mb-12 text-center max-w-md">
+<div class="inline-flex items-center justify-center w-20 h-20 bg-primary rounded-full mb-6 shadow-xl ring-4 ring-primary-container/20">
+<span class="material-symbols-outlined text-secondary-fixed text-4xl" data-icon="auto_stories" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+</div>
+<h1 class="font-headline text-3xl md:text-4xl font-extrabold tracking-tighter text-primary leading-tight mb-2">
+                Perpustakaan Masjid Jami Nailul Maram
+            </h1>
+<p class="text-on-surface-variant font-medium tracking-wide text-sm uppercase opacity-70">Digital Sacred Archive</p>
+</div>
+<!-- Login Card -->
+<div class="w-full max-w-[440px] bg-surface-container-lowest rounded-xl shadow-[0_32px_64px_-12px_rgba(0,53,39,0.08)] overflow-hidden">
+<div class="p-8 md:p-10">
+<div class="flex flex-col gap-2 mb-8">
+<h2 class="font-headline text-2xl font-bold text-on-surface">Welcome Back</h2>
+<p class="text-on-surface-variant text-sm">Please enter your credentials to access the archive.</p>
+</div>
+<form class="space-y-6" onsubmit="return false;">
+<!-- Email/Username Field -->
+<div class="relative group">
+<label class="block text-[11px] font-bold text-secondary uppercase tracking-[0.1em] mb-1" for="login-identity">Email or Username</label>
+<div class="relative flex items-center border-b border-outline-variant group-focus-within:border-secondary transition-colors duration-300">
+<span class="material-symbols-outlined text-outline absolute left-0 text-[20px]" data-icon="person">person</span>
+<input class="w-full pl-8 pr-0 py-3 bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline/40 text-[0.9375rem]" id="login-identity" name="identity" placeholder="Enter your email" type="text"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="relative group">
+<div class="flex justify-between items-end mb-1">
+<label class="block text-[11px] font-bold text-secondary uppercase tracking-[0.1em]" for="login-password">Password</label>
+<a class="text-[11px] font-bold text-secondary-fixed-dim hover:text-secondary transition-colors uppercase tracking-[0.05em]" href="#">Forgot Password?</a>
+</div>
+<div class="relative flex items-center border-b border-outline-variant group-focus-within:border-secondary transition-colors duration-300">
+<span class="material-symbols-outlined text-outline absolute left-0 text-[20px]" data-icon="lock">lock</span>
+<input class="w-full pl-8 pr-10 py-3 bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline/40 text-[0.9375rem]" id="login-password" name="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-0 text-outline hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center gap-3">
+<div class="relative flex items-center">
+<input class="h-4 w-4 rounded border-outline-variant text-primary focus:ring-primary/20" id="remember-me" type="checkbox"/>
+</div>
+<label class="text-sm text-on-surface-variant font-medium cursor-pointer" for="remember-me">Remember Me</label>
+</div>
+<!-- Primary Button -->
+<button class="w-full py-4 px-6 bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold rounded-lg shadow-lg shadow-primary/20 hover:opacity-90 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2" type="submit">
+<span>Sign In</span>
+<span class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<!-- Footer Links -->
+<div class="mt-10 pt-8 border-t border-surface-container text-center">
+<p class="text-on-surface-variant text-sm">
+                        Don't have an account? 
+                        <a class="text-primary font-bold hover:underline underline-offset-4 ml-1" href="#">Register Now</a>
+</p>
+</div>
+</div>
+</div>
+<!-- Secondary Decoration -->
+<div class="mt-12 flex items-center gap-8 opacity-40">
+<div class="h-[1px] w-12 bg-outline-variant"></div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="h-[1px] w-12 bg-outline-variant"></div>
+</div>
+</main>
+<!-- Design System Compliant Footer -->
+<footer class="relative z-10 w-full bg-emerald-950 py-12 px-8">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto gap-8">
+<div class="text-lg font-bold text-amber-500">Sacred Archive</div>
+<div class="flex gap-8">
+<a class="text-emerald-300/60 hover:text-amber-400 text-[0.875rem] transition-colors" href="#">Privacy Policy</a>
+<a class="text-emerald-300/60 hover:text-amber-400 text-[0.875rem] transition-colors" href="#">Terms of Service</a>
+<a class="text-emerald-300/60 hover:text-amber-400 text-[0.875rem] transition-colors" href="#">Support</a>
+</div>
+<div class="text-emerald-50 text-[0.875rem] opacity-60">
+                © 2024 Digital Library Excellence. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

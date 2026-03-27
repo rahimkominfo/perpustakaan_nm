@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manajemen Katalog Buku | Jami Nailul Maram</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .islamic-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l5.878 18.09h19.022l-15.39 11.18 5.878 18.09L30 36.18l-15.39 11.18 5.878-18.09L5.1 18.09h19.022L30 0z' fill='%23064e3b' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-dim": "#d3daef",
+                "on-secondary-fixed-variant": "#5b4300",
+                "error-container": "#ffdad6",
+                "tertiary-fixed": "#6ffbbe",
+                "surface-variant": "#dce2f7",
+                "surface": "#f9f9ff",
+                "primary-fixed": "#b0f0d6",
+                "outline": "#707974",
+                "on-tertiary": "#ffffff",
+                "on-surface": "#141b2b",
+                "inverse-surface": "#293040",
+                "inverse-primary": "#95d3ba",
+                "secondary-fixed-dim": "#eec058",
+                "surface-container-lowest": "#ffffff",
+                "secondary": "#795900",
+                "on-surface-variant": "#404944",
+                "tertiary-container": "#004f34",
+                "primary": "#003527",
+                "on-primary-fixed": "#002117",
+                "tertiary-fixed-dim": "#4edea3",
+                "error": "#ba1a1a",
+                "on-secondary-fixed": "#261a00",
+                "on-tertiary-fixed-variant": "#005236",
+                "on-error": "#ffffff",
+                "on-background": "#141b2b",
+                "background": "#f9f9ff",
+                "on-primary": "#ffffff",
+                "secondary-container": "#fece65",
+                "on-primary-fixed-variant": "#0b513d",
+                "surface-container-low": "#f1f3ff",
+                "surface-bright": "#f9f9ff",
+                "primary-container": "#064e3b",
+                "tertiary": "#003623",
+                "primary-fixed-dim": "#95d3ba",
+                "on-primary-container": "#80bea6",
+                "surface-container": "#e9edff",
+                "secondary-fixed": "#ffdf9f",
+                "on-secondary": "#ffffff",
+                "on-tertiary-fixed": "#002113",
+                "surface-container-highest": "#dce2f7",
+                "on-tertiary-container": "#31c98f",
+                "surface-tint": "#2b6954",
+                "surface-container-high": "#e1e8fd",
+                "outline-variant": "#bfc9c3",
+                "inverse-on-surface": "#edf0ff",
+                "on-secondary-container": "#755700",
+                "on-error-container": "#93000a"
+              },
+              fontFamily: {
+                "headline": ["Plus Jakarta Sans"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-x-hidden">
+<!-- Sidebar Navigation (From Shared Components) -->
+<aside class="fixed left-0 top-0 h-screen w-72 bg-emerald-950 border-r border-emerald-800/30 shadow-2xl shadow-emerald-950/50 flex flex-col py-6 space-y-2 z-50">
+<div class="px-8 mb-10">
+<div class="flex items-center space-x-3 mb-2">
+<div class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">mosque</span>
+</div>
+<div>
+<h2 class="text-lg font-bold text-white leading-tight">Jami Nailul Maram</h2>
+<p class="text-xs text-emerald-300/60 uppercase tracking-widest font-semibold">Digital Archive Admin</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1 overflow-y-auto">
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-8 py-3 mx-2 transition-all hover:bg-emerald-900/50 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-bold tracking-tight">Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-8 py-3 mx-2 transition-all hover:bg-emerald-900/50 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span class="font-bold tracking-tight">Moderation</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center space-x-3 bg-emerald-900 text-yellow-500 rounded-lg px-8 py-3 mx-4 ring-1 ring-yellow-500/50 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-bold tracking-tight">Book Catalog</span>
+</a>
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-8 py-3 mx-2 transition-all hover:bg-emerald-900/50 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">image</span>
+<span class="font-bold tracking-tight">Image Gallery</span>
+</a>
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-8 py-3 mx-2 transition-all hover:bg-emerald-900/50 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">movie</span>
+<span class="font-bold tracking-tight">Video Gallery</span>
+</a>
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-8 py-3 mx-2 transition-all hover:bg-emerald-900/50 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">audiotrack</span>
+<span class="font-bold tracking-tight">Audio Gallery</span>
+</a>
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-8 py-3 mx-2 transition-all hover:bg-emerald-900/50 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-bold tracking-tight">User Management</span>
+</a>
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-8 py-3 mx-2 transition-all hover:bg-emerald-900/50 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-bold tracking-tight">Settings</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-emerald-800/30 mx-4 space-y-1">
+<a class="flex items-center space-x-3 text-emerald-100/70 hover:text-white px-8 py-3 transition-all" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-bold tracking-tight">Support</span>
+</a>
+<a class="flex items-center space-x-3 text-error px-8 py-3 transition-all hover:bg-error/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-bold tracking-tight">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 min-h-screen relative islamic-pattern">
+<!-- Top App Bar (From Shared Components) -->
+<header class="sticky top-0 z-40 w-full px-12 py-6 flex justify-between items-center glass-effect bg-white/80 border-b border-emerald-100/10">
+<div class="flex items-center space-x-8">
+<h1 class="text-2xl font-extrabold tracking-tight text-emerald-900">Book Catalog</h1>
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-12 pr-4 py-2 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-secondary/30 transition-all text-sm" placeholder="Cari judul buku, penulis, atau ISBN..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-6">
+<button class="relative text-slate-500 hover:text-emerald-900 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<div class="flex items-center space-x-3 pl-6 border-l border-emerald-100/20">
+<div class="text-right">
+<p class="text-sm font-bold text-emerald-900">Admin Utama</p>
+<p class="text-xs text-slate-500">Super Admin</p>
+</div>
+<img alt="Admin Avatar" class="w-10 h-10 rounded-full object-cover border-2 border-secondary/20" data-alt="professional headshot of a middle-aged male administrator in a library setting with warm academic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnKXkevYsuZFGsT4jJbORJT6SI-KQUHTo2maegV3E0F89TEnmLhrqSI4ZKCIaHitk_hzuqKEy60tieB3ZfnknQHPCetA0AinsRYK_1XTH4EoU7J_S0Qt_qZHzSgoZfwBU0Q6dVsye1inF9YnErDUrluWykhxmaV7obI6vuleRXkLiIO6G7EpEKaN-d-BWIuc9gu2H1GUiPgTE-dNQb3MVip2dcNc95EYJdT_WJWwonF_VYe8e09bk-v0_AtnkIdfeQt3xh9rDBzzEI"/>
+</div>
+</div>
+</header>
+<!-- Page Content Section -->
+<section class="p-12 space-y-12">
+<!-- Header & Primary Action -->
+<div class="flex justify-between items-end">
+<div class="space-y-2">
+<div class="flex items-center space-x-2 text-secondary font-bold text-sm tracking-widest uppercase">
+<span class="h-px w-8 bg-secondary"></span>
+<span>Inventory Management</span>
+</div>
+<h2 class="text-4xl font-extrabold text-primary tracking-tight leading-none">Kelola Koleksi Pustaka</h2>
+<p class="text-on-surface-variant max-w-lg leading-relaxed">Kelola data buku fisik dan digital dalam arsip Jami Nailul Maram secara efisien.</p>
+</div>
+<button class="bg-gradient-to-r from-primary to-primary-container text-white px-8 py-4 rounded-xl font-bold flex items-center space-x-3 shadow-xl shadow-primary/20 hover:scale-105 transition-transform" onclick="document.getElementById('add-book-modal').classList.remove('hidden')">
+<span class="material-symbols-outlined">add_circle</span>
+<span>Tambah Buku Baru</span>
+</button>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:border-secondary/30 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary/5 rounded-lg group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary">auto_stories</span>
+</div>
+<span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">+12 Bulan ini</span>
+</div>
+<p class="text-on-surface-variant text-sm font-semibold">Total Judul</p>
+<h3 class="text-3xl font-extrabold text-primary">2,482</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:border-secondary/30 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary/5 rounded-lg group-hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined text-secondary">bookmark_check</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm font-semibold">Tersedia</p>
+<h3 class="text-3xl font-extrabold text-primary">1,940</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:border-secondary/30 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-on-secondary-fixed-variant/5 rounded-lg group-hover:bg-on-secondary-fixed-variant/10 transition-colors">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant">outbox</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm font-semibold">Dipinjam</p>
+<h3 class="text-3xl font-extrabold text-primary">512</h3>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 hover:border-secondary/30 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-error/5 rounded-lg group-hover:bg-error/10 transition-colors">
+<span class="material-symbols-outlined text-error">report</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm font-semibold">Rusak/Hilang</p>
+<h3 class="text-3xl font-extrabold text-primary">30</h3>
+</div>
+</div>
+<!-- Data Table Section -->
+<div class="bg-surface-container-lowest rounded-3xl border border-outline-variant/10 shadow-2xl shadow-emerald-950/5 overflow-hidden">
+<div class="px-8 py-6 border-b border-outline-variant/10 flex justify-between items-center bg-surface-bright">
+<div class="flex items-center space-x-4">
+<button class="flex items-center space-x-2 text-sm font-bold text-primary px-4 py-2 bg-primary/5 rounded-lg">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+<span>Filter</span>
+</button>
+<div class="h-6 w-px bg-outline-variant/20"></div>
+<span class="text-sm text-on-surface-variant">Menampilkan <b>10</b> dari <b>2,482</b> buku</span>
+</div>
+<div class="flex items-center space-x-2">
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined">chevron_left</span></button>
+<span class="text-sm font-bold px-3">Halaman 1</span>
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-xs uppercase tracking-widest text-on-surface-variant/60 font-bold border-b border-outline-variant/5">
+<th class="px-8 py-5">Cover</th>
+<th class="px-6 py-5">Judul &amp; ISBN</th>
+<th class="px-6 py-5">Penulis</th>
+<th class="px-6 py-5">Kategori</th>
+<th class="px-6 py-5">Status</th>
+<th class="px-8 py-5 text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<!-- Row 1 -->
+<tr class="group hover:bg-surface-container-low/50 transition-colors">
+<td class="px-8 py-4">
+<img alt="Book Cover" class="w-12 h-16 object-cover rounded shadow-md group-hover:scale-110 transition-transform" data-alt="high-quality book cover of an islamic theology book with elegant golden calligraphy on dark green background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDirtXIh_qRkyWCT4PvHZg_wIHw6wr7JEMlkhSaCUNH4v8YEhK89GoNSbdY9p0T93ObqJuHl2UD4_r1dPsvUwnu96snR5jXtxCSHJZDnBBOu4gBqyVnuOr9G4DssD9ZOmKV-CHrhGy1znzxEO6Y80f1DDyhRRK1absKV5JyXsiJVsej70wxlOfW20xiln2ZEX8Km_M80yX291-Mk2BNHU0wKQ5UYH8zmKQFSdBD73h-JRFYo_z21dvt89XTt53Qlgz7OynUoBD8KYbw"/>
+</td>
+<td class="px-6 py-4">
+<p class="font-bold text-primary group-hover:text-secondary transition-colors">Tafsir Al-Azhar Jilid 1</p>
+<p class="text-xs text-on-surface-variant font-mono">ISBN: 978-602-250-132-9</p>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface">Hamka</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-secondary-container/20 text-on-secondary-container">Tafsir</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-1.5">
+<span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+<span class="text-xs font-bold text-emerald-700">Tersedia</span>
+</div>
+</td>
+<td class="px-8 py-4 text-right">
+<div class="flex justify-end space-x-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors hover:bg-primary/5 rounded-lg"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors hover:bg-error/5 rounded-lg"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-surface-container-low/50 transition-colors">
+<td class="px-8 py-4">
+<img alt="Book Cover" class="w-12 h-16 object-cover rounded shadow-md group-hover:scale-110 transition-transform" data-alt="hardcover islamic history book with antique textures and vintage feel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXzL-dXAYB3YBCsz4GNLLS9oMf8fKUpW8kkqdDdn0YdDhBZ3OJrn3XFQ8UlqJqJeCuo-82RnfTQWJyDhpa3G7OnDSNsNSieQFkr3gfFXy9-2bin5SjDlaqBPCGdAs6QFDWI3vtu5GJTqzn1x3gWNbw7iuR2wQqLrUmUjJJEV6eSci6skb1BWbBIodRzOzB4n9OjlofgHSYR0MhfVMXl3u9tUtRUgPh_371tAIZLLvcMLcbzqBMkx99WZX_1-i6uA8xNxnyG4dg_Pla"/>
+</td>
+<td class="px-6 py-4">
+<p class="font-bold text-primary group-hover:text-secondary transition-colors">Sejarah Peradaban Islam</p>
+<p class="text-xs text-on-surface-variant font-mono">ISBN: 978-979-378-005-4</p>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface">Badri Yatim</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-container/10 text-on-primary-container">Sejarah</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-1.5">
+<span class="w-2 h-2 bg-orange-500 rounded-full"></span>
+<span class="text-xs font-bold text-orange-700">Dipinjam</span>
+</div>
+</td>
+<td class="px-8 py-4 text-right">
+<div class="flex justify-end space-x-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors hover:bg-primary/5 rounded-lg"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors hover:bg-error/5 rounded-lg"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-surface-container-low/50 transition-colors">
+<td class="px-8 py-4">
+<img alt="Book Cover" class="w-12 h-16 object-cover rounded shadow-md group-hover:scale-110 transition-transform" data-alt="generic vintage blue book cover with gold lettering for religious classic text" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGGOjENzF9Ca5ZWL1Mjuc1BY-yK6SbQKR_rB2M8yb3MLptlBOyhZA443-y5xmeRZ3YAkU1_RCnLYLW-_rYcm0ibLI2KuOZgIqPqcZWe9H8TxBlO_UMH_hRfqn5oiOL4v2eKbvNvTCn-oNEGp6KvzQIutztvOPOKv8nPa953aTTpegvNjk3p_xD1ZipjhzgKQtUcZ1b_9BP4f_BjRpztQo2_91ff2Tx9hrxOntk16tpybWsviuoHHrC7pHq4l4UZ1nCL5yBO9rvStwd"/>
+</td>
+<td class="px-6 py-4">
+<p class="font-bold text-primary group-hover:text-secondary transition-colors">Riyadhus Shalihin</p>
+<p class="text-xs text-on-surface-variant font-mono">ISBN: 978-602-763-740-5</p>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface">Imam An-Nawawi</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Hadits</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-1.5">
+<span class="w-2 h-2 bg-error rounded-full"></span>
+<span class="text-xs font-bold text-error">Rusak</span>
+</div>
+</td>
+<td class="px-8 py-4 text-right">
+<div class="flex justify-end space-x-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors hover:bg-primary/5 rounded-lg"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors hover:bg-error/5 rounded-lg"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Form Overlay (Mockup as requested) -->
+<div class="hidden fixed inset-0 z-[60] flex items-center justify-center p-8 bg-emerald-950/40 backdrop-blur-sm" id="add-book-modal">
+<div class="bg-surface w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[921px]">
+<div class="p-8 border-b border-outline-variant/10 flex justify-between items-center bg-white">
+<div>
+<h3 class="text-2xl font-extrabold text-primary">Tambah Buku Baru</h3>
+<p class="text-sm text-on-surface-variant">Lengkapi detail informasi untuk mendaftarkan buku baru ke sistem.</p>
+</div>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors" onclick="document.getElementById('add-book-modal').classList.add('hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-10 overflow-y-auto">
+<form class="grid grid-cols-2 gap-x-8 gap-y-6">
+<!-- Left Column: Primary Data -->
+<div class="space-y-6">
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase tracking-widest text-secondary-fixed-dim">Judul Buku</label>
+<input class="w-full border-b-2 border-outline-variant/20 focus:border-secondary outline-none py-2 bg-transparent transition-all" placeholder="Masukkan judul lengkap..." type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase tracking-widest text-secondary-fixed-dim">Penulis</label>
+<input class="w-full border-b-2 border-outline-variant/20 focus:border-secondary outline-none py-2 bg-transparent transition-all" placeholder="Nama penulis..." type="text"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase tracking-widest text-secondary-fixed-dim">Penerbit</label>
+<input class="w-full border-b-2 border-outline-variant/20 focus:border-secondary outline-none py-2 bg-transparent transition-all" placeholder="Nama penerbit..." type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase tracking-widest text-secondary-fixed-dim">Tahun Terbit</label>
+<input class="w-full border-b-2 border-outline-variant/20 focus:border-secondary outline-none py-2 bg-transparent transition-all" placeholder="2024" type="number"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase tracking-widest text-secondary-fixed-dim">ISBN</label>
+<input class="w-full border-b-2 border-outline-variant/20 focus:border-secondary outline-none py-2 bg-transparent transition-all" placeholder="978-X-XXX-XXXX-X" type="text"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase tracking-widest text-secondary-fixed-dim">Kategori</label>
+<select class="w-full border-b-2 border-outline-variant/20 focus:border-secondary outline-none py-2 bg-transparent transition-all appearance-none">
+<option>Pilih Kategori</option>
+<option>Tafsir</option>
+<option>Hadits</option>
+<option>Fiqih</option>
+<option>Sejarah</option>
+<option>Akhlak</option>
+</select>
+</div>
+</div>
+<!-- Right Column: Location & Media -->
+<div class="space-y-6">
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase tracking-widest text-secondary-fixed-dim">Lokasi Rak (Shelf)</label>
+<input class="w-full border-b-2 border-outline-variant/20 focus:border-secondary outline-none py-2 bg-transparent transition-all" placeholder="Contoh: A-12, B-03..." type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-secondary-fixed-dim block">Cover Image</label>
+<div class="border-2 border-dashed border-outline-variant/30 rounded-2xl p-8 text-center space-y-4 hover:border-secondary transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-4xl text-outline-variant group-hover:text-secondary">cloud_upload</span>
+<p class="text-sm text-on-surface-variant">Klik untuk unggah atau seret gambar ke sini <br/> <span class="text-xs opacity-60">Format JPG, PNG (Max. 2MB)</span></p>
+</div>
+<div class="mt-4 flex items-center space-x-3 p-3 bg-surface-container-low rounded-xl">
+<div class="w-10 h-10 bg-outline-variant/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400">image</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-xs font-bold truncate">preview_cover_1.jpg</p>
+<p class="text-[10px] text-on-surface-variant">1.2 MB</p>
+</div>
+<button class="text-error hover:scale-110 transition-transform" type="button"><span class="material-symbols-outlined text-lg">cancel</span></button>
+</div>
+</div>
+</div>
+</form>
+</div>
+<div class="p-8 border-t border-outline-variant/10 bg-surface-container-low flex justify-end space-x-4">
+<button class="px-8 py-3 text-sm font-bold text-on-surface-variant hover:text-primary transition-colors" onclick="document.getElementById('add-book-modal').classList.add('hidden')">Batal</button>
+<button class="bg-primary text-white px-10 py-3 rounded-xl font-bold shadow-lg shadow-primary/20 hover:bg-primary-container transition-all">Simpan Buku</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav for Mobile Only -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full glass-effect bg-white/80 border-t border-emerald-100/10 flex justify-around items-center py-4 z-50">
+<a class="flex flex-col items-center text-emerald-900" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold mt-1">Dash</span>
+</a>
+<a class="flex flex-col items-center text-secondary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="text-[10px] font-bold mt-1">Catalog</span>
+</a>
+<a class="flex flex-col items-center text-slate-400" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-bold mt-1">Users</span>
+</a>
+<a class="flex flex-col items-center text-slate-400" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

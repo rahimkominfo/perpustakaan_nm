@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Member Dashboard - Perpustakaan Masjid Nailul Maram</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface": "#141b2b",
+              "background": "#f9f9ff",
+              "primary-fixed-dim": "#95d3ba",
+              "on-tertiary-fixed-variant": "#005236",
+              "surface-container-highest": "#dce2f7",
+              "inverse-surface": "#293040",
+              "on-tertiary": "#ffffff",
+              "secondary": "#795900",
+              "surface-container-high": "#e1e8fd",
+              "on-primary-container": "#80bea6",
+              "on-tertiary-container": "#31c98f",
+              "on-primary-fixed": "#002117",
+              "tertiary-fixed-dim": "#4edea3",
+              "on-secondary-fixed": "#261a00",
+              "on-tertiary-fixed": "#002113",
+              "secondary-fixed-dim": "#eec058",
+              "surface-container-lowest": "#ffffff",
+              "secondary-container": "#fece65",
+              "on-secondary-container": "#755700",
+              "on-secondary-fixed-variant": "#5b4300",
+              "surface-container": "#e9edff",
+              "error-container": "#ffdad6",
+              "on-error-container": "#93000a",
+              "surface": "#f9f9ff",
+              "outline-variant": "#bfc9c3",
+              "inverse-primary": "#95d3ba",
+              "primary-container": "#064e3b",
+              "on-error": "#ffffff",
+              "on-background": "#141b2b",
+              "surface-variant": "#dce2f7",
+              "surface-tint": "#2b6954",
+              "inverse-on-surface": "#edf0ff",
+              "primary-fixed": "#b0f0d6",
+              "tertiary-container": "#004f34",
+              "on-surface-variant": "#404944",
+              "on-secondary": "#ffffff",
+              "outline": "#707974",
+              "surface-container-low": "#f1f3ff",
+              "on-primary": "#ffffff",
+              "error": "#ba1a1a",
+              "primary": "#003527",
+              "tertiary-fixed": "#6ffbbe",
+              "surface-bright": "#f9f9ff",
+              "secondary-fixed": "#ffdf9f",
+              "on-primary-fixed-variant": "#0b513d",
+              "surface-dim": "#d3daef",
+              "tertiary": "#003623"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pattern-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l15 30-15 30L15 30z' fill='%23064e3b' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r border-emerald-100/20 bg-emerald-50 dark:bg-emerald-900/20 flex flex-col p-6 gap-4 z-40">
+<div class="mb-8">
+<h2 class="text-lg font-bold text-emerald-800 dark:text-emerald-100 tracking-tight">Perpustakaan Masjid</h2>
+</div>
+<div class="mb-10 flex flex-col gap-1">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="close-up portrait of a professional man with a friendly expression in soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDONPqvedzOQuV_JqqyguiaO7gpwlvGCBQKEJds3h37YkAUTzFt-mrjR8QbDNQOrrwJanp5vZ9bJE80Tl5yYCCJHltkq7M3Gf5GLzgVi4ljAAdDU-iqlGcpbEVlhdJzakPPFg9bfeuq4Po5zFIVqxFDgngTKPCUU8ttoWxvGW5GHzC-6dER9QTkBB6r72jQelksoDHEuB7Nt6ZHHGYpHFmqvI2moRZmAdASzoJ_p3zbP_clPdtPaDqIDNisd1VcTh0vrZOayZMMq7PR"/>
+</div>
+<div>
+<p class="text-sm font-semibold font-headline text-emerald-900 leading-none">Halo, Ahmad</p>
+<p class="text-[10px] text-emerald-700/70 font-label tracking-wider uppercase mt-1">Member Dashboard</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<!-- Active Tab: Dashboard -->
+<a class="bg-emerald-800 text-white rounded-md shadow-lg shadow-emerald-900/20 flex items-center gap-3 px-4 py-3 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label text-sm">Dashboard</span>
+</a>
+<a class="text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100/50 flex items-center gap-3 px-4 py-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-label text-sm">Tulisan Saya</span>
+</a>
+<a class="text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100/50 flex items-center gap-3 px-4 py-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-label text-sm">Buat Tulisan Baru</span>
+</a>
+<a class="text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100/50 flex items-center gap-3 px-4 py-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label text-sm">Profil Saya</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-2 border-t border-emerald-200/30 pt-4">
+<a class="text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100/50 flex items-center gap-3 px-4 py-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label text-sm">Ke Halaman Utama</span>
+</a>
+<a class="text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100/50 flex items-center gap-3 px-4 py-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 p-12 pattern-overlay min-h-screen">
+<!-- Header Section -->
+<header class="mb-12">
+<h1 class="text-4xl font-extrabold text-primary tracking-tight mb-2">Selamat Datang, Ahmad</h1>
+<p class="text-on-surface-variant font-body">Kelola publikasi dan pantau perkembangan literasi digital Anda hari ini.</p>
+</header>
+<!-- Stats Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border-l-4 border-primary shadow-sm hover:translate-y-[-4px] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary-container text-3xl" data-icon="description">description</span>
+<span class="text-xs font-bold font-label text-primary-container bg-primary-fixed px-2 py-1 rounded">TOTAL</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-extrabold text-primary">5</span>
+<span class="text-on-surface-variant text-sm font-medium">Tulisan</span>
+</div>
+<p class="mt-4 text-xs text-on-surface-variant leading-relaxed">Seluruh naskah yang pernah Anda buat di platform ini.</p>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border-l-4 border-secondary shadow-sm hover:translate-y-[-4px] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="pending_actions">pending_actions</span>
+<span class="text-xs font-bold font-label text-secondary-container bg-secondary-fixed-dim px-2 py-1 rounded">PENDING</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-extrabold text-secondary">2</span>
+<span class="text-on-surface-variant text-sm font-medium">Draft</span>
+</div>
+<p class="mt-4 text-xs text-on-surface-variant leading-relaxed">Menunggu peninjauan oleh tim redaksi perpustakaan.</p>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border-l-4 border-tertiary-fixed-dim shadow-sm hover:translate-y-[-4px] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-on-tertiary-container text-3xl" data-icon="verified">verified</span>
+<span class="text-xs font-bold font-label text-on-tertiary-container bg-tertiary-fixed px-2 py-1 rounded">PUBLISH</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-extrabold text-tertiary">3</span>
+<span class="text-on-surface-variant text-sm font-medium">Aktif</span>
+</div>
+<p class="mt-4 text-xs text-on-surface-variant leading-relaxed">Sudah dapat dibaca oleh seluruh pengunjung perpustakaan.</p>
+</div>
+</section>
+<!-- Recent Posts Table -->
+<section>
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-2xl font-bold text-primary">Tulisan Terakhir</h2>
+<button class="flex items-center gap-2 text-sm font-bold text-secondary hover:text-secondary-fixed-variant transition-colors">
+                    Lihat Semua <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm border border-outline-variant/10">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-8 py-5 text-xs font-bold font-label text-on-surface-variant uppercase tracking-widest">Judul Tulisan</th>
+<th class="px-8 py-5 text-xs font-bold font-label text-on-surface-variant uppercase tracking-widest text-center">Status</th>
+<th class="px-8 py-5 text-xs font-bold font-label text-on-surface-variant uppercase tracking-widest">Tanggal Pembuatan</th>
+<th class="px-8 py-5 text-xs font-bold font-label text-on-surface-variant uppercase tracking-widest text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-6">
+<span class="text-on-surface font-semibold text-sm">Adab Menuntut Ilmu dalam Islam</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex justify-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                                        PUBLIK
+                                    </span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-on-surface-variant text-xs">12 Okt 2024</span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-3">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-6">
+<span class="text-on-surface font-semibold text-sm">Sejarah Masjid Nailul Maram</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex justify-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                        PENDING
+                                    </span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-on-surface-variant text-xs">10 Okt 2024</span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-3">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-6">
+<span class="text-on-surface font-semibold text-sm">Kekuatan Doa di Sepertiga Malam</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex justify-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                                        PUBLIK
+                                    </span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-on-surface-variant text-xs">05 Okt 2024</span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-3">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="visibility">visibility</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Action Banner (Bento Style) -->
+<section class="mt-16 bg-primary-container rounded-2xl p-10 flex flex-col md:flex-row items-center gap-10 overflow-hidden relative">
+<div class="absolute inset-0 pattern-overlay opacity-10"></div>
+<div class="relative z-10 flex-1">
+<h3 class="text-white text-3xl font-extrabold mb-4 tracking-tight">Siap Berbagi Ilmu Hari Ini?</h3>
+<p class="text-primary-fixed-dim font-body mb-8 max-w-lg">Kontribusi Anda sangat berharga bagi perpustakaan kami. Buat tulisan baru dan biarkan cahaya ilmu tersebar luas.</p>
+<button class="bg-secondary-container text-on-secondary-container font-bold px-8 py-4 rounded-md shadow-lg shadow-black/20 hover:scale-95 transition-transform duration-200">
+                    Mulai Menulis Sekarang
+                </button>
+</div>
+<div class="relative z-10 w-full md:w-1/3">
+<div class="aspect-video rounded-xl bg-white/10 backdrop-blur-md p-2 border border-white/20">
+<img alt="Writing Inspiration" class="w-full h-full object-cover rounded-lg" data-alt="minimal workspace with open notebook, fountain pen, and a cup of coffee on a wooden desk with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2mqbTuvBz4w-G7YpuXfKIBr1FxS3XfBiPu9DJ0lfX8s8KB08K2t_UAyXjXeKYmYplmbXC4iJLnJW3UL5fKx9nhXPCyrS7vVzjZAXfkfsvhJ0qoe8pnf5CBxUk86bQnFjISbRJPPuHgKZ9ckvnCfFV3IOUawtRGHSTd6-9OabhXS4Ry2Bn26VV-v-Q7S14ZfwrGIIfFclmhjfAuZ-brpsbos3rnsIOsGX4Tf7REhwyOkF3iopeGIlOfa1gus8vyxHsRYCkDjFf0w73"/>
+</div>
+</div>
+</section>
+</main>
+</body></html>

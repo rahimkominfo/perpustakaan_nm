@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tulisan Saya - Sacred Archive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline": "#707974",
+              "on-surface": "#141b2b",
+              "surface-tint": "#2b6954",
+              "surface-container": "#e9edff",
+              "secondary-container": "#fece65",
+              "on-background": "#141b2b",
+              "on-tertiary-fixed-variant": "#005236",
+              "on-secondary-fixed": "#261a00",
+              "inverse-on-surface": "#edf0ff",
+              "on-secondary-container": "#755700",
+              "on-primary-container": "#80bea6",
+              "on-primary-fixed-variant": "#0b513d",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed": "#002117",
+              "on-surface-variant": "#404944",
+              "inverse-primary": "#95d3ba",
+              "surface-container-low": "#f1f3ff",
+              "tertiary-fixed": "#6ffbbe",
+              "surface-container-highest": "#dce2f7",
+              "on-secondary-fixed-variant": "#5b4300",
+              "tertiary-fixed-dim": "#4edea3",
+              "surface-bright": "#f9f9ff",
+              "secondary-fixed-dim": "#eec058",
+              "error-container": "#ffdad6",
+              "tertiary": "#003623",
+              "on-tertiary": "#ffffff",
+              "surface-container-high": "#e1e8fd",
+              "surface": "#f9f9ff",
+              "on-error-container": "#93000a",
+              "primary-container": "#064e3b",
+              "primary": "#003527",
+              "on-secondary": "#ffffff",
+              "error": "#ba1a1a",
+              "primary-fixed": "#b0f0d6",
+              "tertiary-container": "#004f34",
+              "primary-fixed-dim": "#95d3ba",
+              "on-error": "#ffffff",
+              "secondary": "#795900",
+              "on-primary": "#ffffff",
+              "background": "#f9f9ff",
+              "surface-variant": "#dce2f7",
+              "surface-dim": "#d3daef",
+              "secondary-fixed": "#ffdf9f",
+              "outline-variant": "#bfc9c3",
+              "inverse-surface": "#293040",
+              "on-tertiary-fixed": "#002113",
+              "on-tertiary-container": "#31c98f"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .islamic-pattern {
+            background-color: #f9f9ff;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l2.5 7.5L40 10l-7.5 2.5L30 20l-2.5-7.5L20 10l7.5-2.5L30 0zm0 40l2.5 7.5L40 50l-7.5 2.5L30 60l-2.5-7.5L20 50l7.5-2.5L30 40zM0 30l7.5 2.5L10 40l2.5-7.5L20 30l-7.5-2.5L10 20l-2.5 7.5L0 30zm40 0l7.5 2.5L50 40l2.5-7.5L60 30l-7.5-2.5L50 20l-2.5 7.5L40 30z' fill='%232b6954' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="font-body bg-surface text-on-surface islamic-pattern min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-72 fixed left-0 top-0 border-r border-white/5 bg-emerald-900 dark:bg-slate-900 flex flex-col py-8 z-50">
+<div class="px-8 mb-12">
+<h1 class="text-xl font-bold bg-gradient-to-r from-emerald-100 to-yellow-200 bg-clip-text text-transparent tracking-tight font-headline">Sacred Archive</h1>
+<p class="text-[0.7rem] text-emerald-200/50 uppercase tracking-[0.2em] font-semibold mt-1">The Digital Manuscript</p>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-4 text-emerald-100/60 px-6 py-4 hover:bg-emerald-800/30 transition-all hover:translate-x-1 hover:text-emerald-50" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-semibold text-sm">Dashboard</span>
+</a>
+<!-- Active State: My Writings -->
+<a class="flex items-center gap-4 bg-emerald-800/50 text-yellow-500 rounded-md px-6 py-4 shadow-inner border-l-4 border-yellow-500 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="auto_stories" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="font-semibold text-sm">My Writings</span>
+</a>
+<a class="flex items-center gap-4 text-emerald-100/60 px-6 py-4 hover:bg-emerald-800/30 transition-all hover:translate-x-1 hover:text-emerald-50" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-semibold text-sm">Create New</span>
+</a>
+<a class="flex items-center gap-4 text-emerald-100/60 px-6 py-4 hover:bg-emerald-800/30 transition-all hover:translate-x-1 hover:text-emerald-50" href="#">
+<span class="material-symbols-outlined" data-icon="person_2">person_2</span>
+<span class="font-semibold text-sm">Profile</span>
+</a>
+</nav>
+<div class="mt-auto px-6">
+<button class="w-full py-3 bg-secondary text-on-secondary rounded-xl font-bold text-sm shadow-lg shadow-emerald-950/20 hover:bg-secondary-fixed-dim transition-all mb-8">
+                Upgrade to Scholar
+            </button>
+<div class="flex flex-col gap-1 border-t border-white/10 pt-6">
+<a class="flex items-center gap-4 text-emerald-100/40 px-2 py-2 hover:text-emerald-50 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="help">help</span>
+<span class="text-xs">Help Center</span>
+</a>
+<a class="flex items-center gap-4 text-emerald-100/40 px-2 py-2 hover:text-emerald-50 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="logout">logout</span>
+<span class="text-xs">Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="pl-72 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-72 z-40 bg-emerald-950/80 backdrop-blur-xl border-b border-white/10 h-20 flex justify-between items-center px-10">
+<div class="flex items-center gap-4 text-emerald-50">
+<span class="material-symbols-outlined opacity-50" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64 placeholder-emerald-100/30" placeholder="Search archive..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-emerald-200/70 hover:text-emerald-50 transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-yellow-500 rounded-full"></span>
+</button>
+<button class="text-emerald-200/70 hover:text-emerald-50 transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-yellow-500/30">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="Close-up portrait of a scholar in a library with soft natural light and bookshelf in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdxXCCO7guGDK-zzM3Yd6_1La0WfSUTwp_S3DVBNNiMmqI_jASHWiNID5XbhlUm-J_6PxN3e7uJXVvIoRDQxIj6c6jCe7keUvd_hPsvJJ6c1aIk3JPuMm0jxtCAm3IDlkrYxEhwZjEZK7JkJYtKv6R2osiTsW79eu9ZHqSVbiJoKfii3OdSeNjo20sTdej0kbf5F0eFZDLeNuKlxGbKQ_GguyLGtjUyDni1w7J5bPPw4IybbrSGM8rdwTpakwjFkZID2aYfs024N-t"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="mt-20 p-10 flex-1">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="text-4xl font-extrabold font-headline text-primary tracking-tight">Tulisan Saya</h2>
+<p class="text-on-surface-variant mt-2 max-w-md">Kelola seluruh naskah dan kontribusi intelektual Anda dalam perpustakaan digital ini.</p>
+</div>
+<button class="flex items-center gap-2 px-6 py-3 bg-primary-container text-on-primary-container rounded-xl font-bold hover:bg-primary transition-all shadow-xl shadow-primary/10">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    Tambah Tulisan Baru
+                </button>
+</div>
+<!-- Summary Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 shadow-[0_30px_60px_-15px_rgba(20,27,43,0.04)] group hover:translate-y-[-4px] transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-emerald-50 rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="history_edu" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+</div>
+<span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">Update Terbaru</span>
+</div>
+<h3 class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider">Total Tulisan</h3>
+<p class="text-4xl font-extrabold font-headline text-primary mt-1">24</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 shadow-[0_30px_60px_-15px_rgba(20,27,43,0.04)] group hover:translate-y-[-4px] transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-amber-50 rounded-lg text-amber-600">
+<span class="material-symbols-outlined" data-icon="pending_actions" style="font-variation-settings: 'FILL' 1;">pending_actions</span>
+</div>
+</div>
+<h3 class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider">Menunggu Moderasi</h3>
+<p class="text-4xl font-extrabold font-headline text-amber-600 mt-1">03</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/10 shadow-[0_30px_60px_-15px_rgba(20,27,43,0.04)] group hover:translate-y-[-4px] transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container/20 rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<h3 class="text-on-surface-variant text-sm font-semibold uppercase tracking-wider">Terbit</h3>
+<p class="text-4xl font-extrabold font-headline text-secondary mt-1">21</p>
+</div>
+</section>
+<!-- Table Section -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.03)] overflow-hidden">
+<div class="p-6 border-b border-surface-container-low flex justify-between items-center">
+<h3 class="font-headline font-bold text-xl text-primary">Daftar Manuskrip</h3>
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="sort">sort</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Judul</th>
+<th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Status</th>
+<th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-on-surface-variant">Tanggal</th>
+<th class="px-8 py-5 text-xs font-bold uppercase tracking-widest text-on-surface-variant text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Row 1 -->
+<tr class="group hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-16 bg-surface-container rounded overflow-hidden flex-shrink-0 shadow-sm">
+<img alt="Cover" class="w-full h-full object-cover" data-alt="Minimalist book cover design with gold filigree on dark green background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbHsByfQ4u65Y06bKy0gxfECTvL295p4csTlbg11C2Sl04pdD4psVsXkHswsNYZiHrsjhwsgKT34soHrgYUt786aeqIZ7m3UvLp3qT-xlIP3eMoOzRtL5yuqhcWJoqmfAVfZq3a9lG89BqYnYGg7FRbjYoy8YeHgqqzMFu-AksDjy8PCWV4ICr32dRq2pj1GGlZIvnZIAQ5RY4zLnpW45oQ61o0hY1G9oNxtHUqSR-zKNw5TnF_UlyHC7bzL5pi35xRfI-S2VcGidC"/>
+</div>
+<div>
+<p class="font-bold text-on-surface group-hover:text-primary transition-colors">Keagungan Tafsir Klasik di Era Modern</p>
+<p class="text-xs text-on-surface-variant mt-1">Filsafat &amp; Teologi</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.65rem] font-extrabold uppercase bg-emerald-100 text-emerald-800">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                                        Published
+                                    </span>
+</td>
+<td class="px-8 py-6 text-sm text-on-surface-variant">12 Okt 2023</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2">
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-primary/5 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[1.2rem]" data-icon="visibility">visibility</span>
+</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-primary/5 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[1.2rem]" data-icon="edit">edit</span>
+</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-error/5 hover:text-error transition-all">
+<span class="material-symbols-outlined text-[1.2rem]" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-16 bg-surface-container rounded overflow-hidden flex-shrink-0 shadow-sm">
+<img alt="Cover" class="w-full h-full object-cover" data-alt="Elegant leather bound book texture with subtle light catching the grain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHKLeOYi6UKdukT2sln5CCHijpzUOuFQjx9TyhRYoCdZDaKmKHGZVezxhyGrGkQumWM78dwN9Klj61PMJ2iN6VQRDWAmJUJNAhoXypIIgjDPcKK8Bitipj-Sy4oOvFBFroWQ5ZNtJ0wNbJpmGGzUQbiu_-zCi8lSJOfCdXxC-Qli5nlR-GwmYmed33yH7BFnzgxaHfiCUUN9GfXAMPBFoOyQFfZJumggZ8zMESUqie3nbr5koQWRefeXxGxeEKs-JTj8boCl9atV3n"/>
+</div>
+<div>
+<p class="font-bold text-on-surface group-hover:text-primary transition-colors">Analisis Sanad dalam Hadits Ahkam</p>
+<p class="text-xs text-on-surface-variant mt-1">Studi Hadits</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.65rem] font-extrabold uppercase bg-amber-100 text-amber-800">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                                        Pending
+                                    </span>
+</td>
+<td class="px-8 py-6 text-sm text-on-surface-variant">08 Nov 2023</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2">
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-primary/5 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[1.2rem]" data-icon="visibility">visibility</span>
+</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-primary/5 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[1.2rem]" data-icon="edit">edit</span>
+</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-error/5 hover:text-error transition-all">
+<span class="material-symbols-outlined text-[1.2rem]" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-surface-container-low/30 transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-16 bg-surface-container rounded overflow-hidden flex-shrink-0 shadow-sm">
+<img alt="Cover" class="w-full h-full object-cover" data-alt="Old paper texture with faint ink calligraphy marks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxsyvEhkiNXE6gNaH_QxauzVxIW44ReLvh0vbnunIznDaMX--ttR3qJZPM5aMZRlmronV32JnvRCxBX60aOliB843bWEk6ySIn10p7umiiqrA6z_sy5qyW97pkQpFeK1E7oS4tpY8BuuDEl_KEAV5mZ78Qy19E40q68puy25kRzlViLIWgizAZMpksKMSeTOkh3vCMQ2U_RoQDgnIeShzlV36sC7oPhEzTvN45kDLt6px09qcBWNGwA-uFxusDm4mlfxw7e9NtdPuY"/>
+</div>
+<div>
+<p class="font-bold text-on-surface group-hover:text-primary transition-colors">Draft: Peran Wakaf dalam Ekonomi</p>
+<p class="text-xs text-on-surface-variant mt-1">Ekonomi Syariah</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.65rem] font-extrabold uppercase bg-slate-200 text-slate-700">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+                                        Draft
+                                    </span>
+</td>
+<td class="px-8 py-6 text-sm text-on-surface-variant">25 Des 2023</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2">
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-primary/5 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[1.2rem]" data-icon="visibility">visibility</span>
+</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-primary/5 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[1.2rem]" data-icon="edit">edit</span>
+</button>
+<button class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-error/5 hover:text-error transition-all">
+<span class="material-symbols-outlined text-[1.2rem]" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-8 border-t border-surface-container-low flex justify-between items-center bg-surface-container-low/20">
+<p class="text-sm text-on-surface-variant">Menampilkan <span class="font-bold text-on-surface">1 - 3</span> dari <span class="font-bold text-on-surface">24</span> tulisan</p>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-lg border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold text-sm">1</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant/30 flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors font-bold text-sm">2</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant/30 flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors font-bold text-sm">3</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

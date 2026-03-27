@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Galeri Video | Sacred Archive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-variant": "#dce2f7",
+              "on-secondary-fixed": "#261a00",
+              "surface-dim": "#d3daef",
+              "surface-container-highest": "#dce2f7",
+              "tertiary": "#003623",
+              "secondary": "#795900",
+              "on-tertiary-fixed": "#002113",
+              "error-container": "#ffdad6",
+              "on-primary-container": "#80bea6",
+              "on-error": "#ffffff",
+              "surface-container-low": "#f1f3ff",
+              "primary-fixed-dim": "#95d3ba",
+              "on-secondary-fixed-variant": "#5b4300",
+              "on-secondary": "#ffffff",
+              "on-tertiary-fixed-variant": "#005236",
+              "surface": "#f9f9ff",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#6ffbbe",
+              "on-error-container": "#93000a",
+              "on-background": "#141b2b",
+              "background": "#f9f9ff",
+              "on-secondary-container": "#755700",
+              "surface-container-high": "#e1e8fd",
+              "secondary-container": "#fece65",
+              "surface-bright": "#f9f9ff",
+              "primary": "#003527",
+              "outline-variant": "#bfc9c3",
+              "inverse-on-surface": "#edf0ff",
+              "tertiary-fixed-dim": "#4edea3",
+              "on-primary-fixed": "#002117",
+              "surface-container": "#e9edff",
+              "primary-container": "#064e3b",
+              "on-primary-fixed-variant": "#0b513d",
+              "on-surface-variant": "#404944",
+              "inverse-surface": "#293040",
+              "tertiary-container": "#004f34",
+              "error": "#ba1a1a",
+              "secondary-fixed-dim": "#eec058",
+              "on-surface": "#141b2b",
+              "outline": "#707974",
+              "on-tertiary-container": "#31c98f",
+              "secondary-fixed": "#ffdf9f",
+              "on-tertiary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "surface-tint": "#2b6954",
+              "primary-fixed": "#b0f0d6",
+              "inverse-primary": "#95d3ba"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.editorial-shadow {
+    box-shadow: 0 20px 50px -12px rgba(0, 53, 39, 0.04)
+    }
+.pattern-bg {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuD482IV0YzQCAoD2d_QyoZAU6kKZkWvKT4EGHDZsTo5YR59M5pl2R7THa6-UyR7YFljWa8e8shepyFaT0j8FgkDoPCENM2Nt7WqEZ6IwkQLhDWza4IKfFkkerKfS1WlW4bLZmxpmnRff5r3CUeMXi6vKN8yWpnMTd54UIRd-zZqS83eVGCWIZ95hEoUqCMRtEAvUTM9n2reoQGZJ_oMUp0hFNbx09kZaAvvIwsVA863et4TomvNipDLkqagFuKhNIdOxw2v3dkJy7xR);
+    opacity: 0.03
+    }</style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<nav class="bg-white/80 dark:bg-emerald-950/80 backdrop-blur-xl docked full-width top-0 sticky z-50 transition-all duration-300">
+<div class="flex justify-between items-center px-8 py-4 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-extrabold tracking-tighter text-emerald-900 dark:text-emerald-50">Sacred Archive</span>
+<div class="hidden md:flex gap-6">
+<a class="text-emerald-800/70 dark:text-emerald-200/70 hover:text-emerald-900 dark:hover:text-emerald-50 font-plus-jakarta font-bold tracking-tight" href="#">Manuscripts</a>
+<a class="text-emerald-800/70 dark:text-emerald-200/70 hover:text-emerald-900 dark:hover:text-emerald-50 font-plus-jakarta font-bold tracking-tight" href="#">Lectures</a>
+<a class="text-emerald-800/70 dark:text-emerald-200/70 hover:text-emerald-900 dark:hover:text-emerald-50 font-plus-jakarta font-bold tracking-tight" href="#">Recitations</a>
+<a class="text-emerald-800/70 dark:text-emerald-200/70 hover:text-emerald-900 dark:hover:text-emerald-50 font-plus-jakarta font-bold tracking-tight" href="#">Galleries</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:block relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-sm focus:ring-2 focus:ring-secondary/50 w-64" placeholder="Search archive..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-emerald-900 dark:text-emerald-50 p-2 hover:bg-emerald-50/50 rounded-full transition-all">notifications</button>
+<button class="material-symbols-outlined text-emerald-900 dark:text-emerald-50 p-2 hover:bg-emerald-50/50 rounded-full transition-all">account_circle</button>
+</div>
+</div>
+</nav>
+<div class="flex max-w-screen-2xl mx-auto min-h-screen">
+<aside class="hidden lg:flex flex-col gap-2 p-4 bg-slate-50 dark:bg-emerald-950 h-screen w-64 border-r border-emerald-100/10 sticky top-20">
+<div class="px-4 py-6 mb-4">
+<h2 class="text-lg font-bold text-emerald-900 font-headline">Media Library</h2>
+<p class="text-xs text-emerald-700/60 font-medium">Curated Archives</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-emerald-700/60 dark:text-emerald-300/60 px-4 py-3 hover:bg-emerald-50 dark:hover:bg-emerald-900/50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+<span class="font-inter text-sm font-medium">Images</span>
+</a>
+<a class="flex items-center gap-3 bg-emerald-100/50 dark:bg-emerald-800/40 text-emerald-900 dark:text-amber-400 rounded-lg px-4 py-3" href="#">
+<span class="material-symbols-outlined" data-icon="movie" style="font-variation-settings: 'FILL' 1;">movie</span>
+<span class="font-inter text-sm font-medium">Videos</span>
+</a>
+<a class="flex items-center gap-3 text-emerald-700/60 dark:text-emerald-300/60 px-4 py-3 hover:bg-emerald-50 dark:hover:bg-emerald-900/50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="audiotrack">audiotrack</span>
+<span class="font-inter text-sm font-medium">Audio</span>
+</a>
+<a class="flex items-center gap-3 text-emerald-700/60 dark:text-emerald-300/60 px-4 py-3 hover:bg-emerald-50 dark:hover:bg-emerald-900/50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome_motion">auto_awesome_motion</span>
+<span class="font-inter text-sm font-medium">Collections</span>
+</a>
+</nav>
+</aside>
+<main class="flex-1 px-8 lg:px-16 pt-12 pb-24 relative overflow-hidden">
+<div class="absolute inset-0 pattern-bg pointer-events-none"></div>
+<nav class="mb-8 relative z-10">
+<ul class="flex items-center gap-2 text-xs font-medium text-outline uppercase tracking-widest">
+<li><a class="hover:text-primary transition-colors" href="#">Beranda</a></li>
+<li><span class="material-symbols-outlined text-[10px]">chevron_right</span></li>
+<li><a class="hover:text-primary transition-colors" href="#">Arsip</a></li>
+<li><span class="material-symbols-outlined text-[10px]">chevron_right</span></li>
+<li class="text-secondary">Galeri Video</li>
+</ul>
+</nav>
+<header class="mb-16 relative z-10 max-w-4xl">
+<h1 class="text-5xl font-extrabold font-headline text-primary tracking-tight mb-4">Galeri Video</h1>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-2xl opacity-80">
+                    Menelusuri warisan intelektual melalui rekaman visual khutbah, seminar internasional, dan dokumentasi sejarah peradaban Islam yang dikurasi secara ketat.
+                </p>
+</header>
+<section class="mb-12 relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="flex flex-wrap gap-4">
+<button class="px-6 py-2.5 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-sm hover:bg-primary-container transition-all">Semua Kategori</button>
+<button class="px-6 py-2.5 rounded-full border border-outline-variant text-on-surface-variant text-sm font-medium hover:border-secondary transition-all">Sains Islam</button>
+<button class="px-6 py-2.5 rounded-full border border-outline-variant text-on-surface-variant text-sm font-medium hover:border-secondary transition-all">Manuskrip Digital</button>
+<button class="px-6 py-2.5 rounded-full border border-outline-variant text-on-surface-variant text-sm font-medium hover:border-secondary transition-all">Dokumenter Sejarah</button>
+</div>
+<div class="flex items-center gap-3 border-b border-outline-variant/30 pb-2">
+<span class="material-symbols-outlined text-secondary scale-75">filter_list</span>
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Urutkan: Terkini</span>
+</div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 relative z-10">
+<!-- Video Card 1 -->
+<article class="group">
+<div class="relative aspect-video rounded-xl overflow-hidden bg-surface-container-high editorial-shadow cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Stunning aerial view of a majestic mosque dome at dusk with warm golden lighting and intricate geometric patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWDv4thEf0XpxjCm-eJ6eIGbgulfpPSsA7kISQay4l-ITB3nr9RZOIBtjl8bAmsy7rwzMzwiwNzttuC1JJlkv0v9y5mbcDyFTqf-YMzwOHHWfD-AjvUmNahxf53Hub8uQzhgpL-d2-wqtOWpfqBbx0xIVrNiG7bvqzSkXzJi2g6zFkYg8xTZ-Cjzir-QEolWehlOX-2OmQT5njiWbKj05VE_bbZrh3y86DtPz4fMv9sP3y7yBdYrI2TwurdeBsYV6uW6Zrb5eHGDXt"/>
+<div class="absolute inset-0 bg-primary/20 group-hover:bg-primary/40 transition-colors flex items-center justify-center">
+<div class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 px-2 py-1 bg-black/60 backdrop-blur-md rounded text-[10px] text-white font-bold tracking-tighter">
+                            12:45
+                        </div>
+</div>
+<div class="mt-6">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-secondary">Sejarah Arsitektur</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-[10px] font-medium text-on-surface-variant">12 Jan 2024</span>
+</div>
+<h3 class="text-xl font-bold font-headline leading-tight text-primary group-hover:text-secondary transition-colors">Geometri Suci dalam Arsitektur Masjid Umayyah</h3>
+</div>
+</article>
+<!-- Video Card 2 -->
+<article class="group">
+<div class="relative aspect-video rounded-xl overflow-hidden bg-surface-container-high editorial-shadow cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Detailed close up of an illuminated Arabic manuscript with gold leaf accents and deep emerald ink on aged parchment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8jU-Sfz_0YUOAxgEu8in_QJwBjEh_dmn-E_ygs0TfP0-VvdXnFGy48faAOu-M8qAgTNxSrGybX5zWj7qHPoark6gIdza2_juhjVaMKtkBLGXX6K4zAcsPdRZntmeekruTuQKsniIrF59T3zzfSScVAuQgPEz_dUosbYs7pJ00bzNYI7yIaxKH4B1RKTanqyiWRsz-P6ajdSogl0DdxeCXnUgVX5Bp4xydhh3EC-OiPBZN0rAu2Ho-0G44nSFWp-2UkD24cYy1ELcf"/>
+<div class="absolute inset-0 bg-primary/20 group-hover:bg-primary/40 transition-colors flex items-center justify-center">
+<div class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 px-2 py-1 bg-black/60 backdrop-blur-md rounded text-[10px] text-white font-bold tracking-tighter">
+                            45:20
+                        </div>
+</div>
+<div class="mt-6">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-secondary">Filosofi</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-[10px] font-medium text-on-surface-variant">08 Jan 2024</span>
+</div>
+<h3 class="text-xl font-bold font-headline leading-tight text-primary group-hover:text-secondary transition-colors">Simbolisme Cahaya dalam Pemikiran Al-Ghazali</h3>
+</div>
+</article>
+<!-- Video Card 3 -->
+<article class="group">
+<div class="relative aspect-video rounded-xl overflow-hidden bg-surface-container-high editorial-shadow cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Atmospheric shot of a quiet traditional library at night with soft candle-like lighting and rows of leather-bound books" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfPTCwe5UsBh6cCyFFaJ2-ziIlDuW1BmbnG416J-jpzKNjNfMFwIhLazppGU7gQzh0uiQ7U-4W8DeXiJ23yKIhn1qz2Eg79JPlzdfowGI_9I2gO0ICrMk51JEQ68UWaMJY-C7ILN1gCY26HrYV_P_WmtP-FxZlf_B0Y6AF7VkblFRItVRR81Ymd0h9LuCyEQB81ehyOMQCcOfhcqcs8G6ih7ALkJfFbcLnIupXsiUeHnLJIJSEnwnw5Zi3Wgs4HF75aXaIbT5D8cNz"/>
+<div class="absolute inset-0 bg-primary/20 group-hover:bg-primary/40 transition-colors flex items-center justify-center">
+<div class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 px-2 py-1 bg-black/60 backdrop-blur-md rounded text-[10px] text-white font-bold tracking-tighter">
+                            28:15
+                        </div>
+</div>
+<div class="mt-6">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-secondary">Sains Islam</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-[10px] font-medium text-on-surface-variant">03 Jan 2024</span>
+</div>
+<h3 class="text-xl font-bold font-headline leading-tight text-primary group-hover:text-secondary transition-colors">Astronomi dan Penentuan Waktu dalam Tradisi Islam</h3>
+</div>
+</article>
+<!-- Video Card 4 -->
+<article class="group">
+<div class="relative aspect-video rounded-xl overflow-hidden bg-surface-container-high editorial-shadow cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Macro view of fine calligraphy nib dipping into dark ink with soft bokeh of parchment paper in the background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWP09r4X2fg3z8UeQMoy8s1PXpll-j2678pcsjFlKKKNFElu4WVtDHeewqxks9TSlakU_hzxxI-Go7S86jAlWZmYRguDyG048_imRzD3SZ3VynOBLgSPT8e_ZofE0DdS7ZkfT-qAiWiiMydodr_sj3WEnKJ30GuOuT5cnhaWydL2Ih_-_DqGOfGhwVO-pV50jKYSa3Cu6oYDP5qTjzxWWbR-Fp6nytmzdqe1o--y7D4nm7XMfcmNic25QMAjYhuacnHbN0yJDLGrJP"/>
+<div class="absolute inset-0 bg-primary/20 group-hover:bg-primary/40 transition-colors flex items-center justify-center">
+<div class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 px-2 py-1 bg-black/60 backdrop-blur-md rounded text-[10px] text-white font-bold tracking-tighter">
+                            15:30
+                        </div>
+</div>
+<div class="mt-6">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-secondary">Seni Kaligrafi</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-[10px] font-medium text-on-surface-variant">28 Des 2023</span>
+</div>
+<h3 class="text-xl font-bold font-headline leading-tight text-primary group-hover:text-secondary transition-colors">Masterclass: Estetika Khat Thuluth Klasik</h3>
+</div>
+</article>
+<!-- Video Card 5 -->
+<article class="group">
+<div class="relative aspect-video rounded-xl overflow-hidden bg-surface-container-high editorial-shadow cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Wide shot of the ancient library of Cordoba with soft morning light filtering through high windows and stone arches" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfjrk6RhWsNlozeOhXauG9Tsb36NQTmgzjES3JqnTTNFBP9Go56lR84OsmWIU3RFzfPZQn-tE_rQGICfzNI4Ia6CkWBlmbVSK9UtA_gQG4r7hP7P98Yyq6JqBtPILd_yO3lOhqv4LtYoJs3kBgORpe8UyNp7PlSBqXK3rmZ0EDk6rPdEsA_t5mlapjWnMkVv1nP4Vj2drs8u1qKlC7LFcnPEO2_N5rjuJsdK7A9A9A2-0a9lrASdbs2A3B8ezvJ_HF21OmeEnIY3J3"/>
+<div class="absolute inset-0 bg-primary/20 group-hover:bg-primary/40 transition-colors flex items-center justify-center">
+<div class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 px-2 py-1 bg-black/60 backdrop-blur-md rounded text-[10px] text-white font-bold tracking-tighter">
+                            52:10
+                        </div>
+</div>
+<div class="mt-6">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-secondary">Edukasi</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-[10px] font-medium text-on-surface-variant">20 Des 2023</span>
+</div>
+<h3 class="text-xl font-bold font-headline leading-tight text-primary group-hover:text-secondary transition-colors">Pusat Pembelajaran Islam di Era Keemasan Andalusia</h3>
+</div>
+</article>
+<!-- Video Card 6 -->
+<article class="group">
+<div class="relative aspect-video rounded-xl overflow-hidden bg-surface-container-high editorial-shadow cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A crowd of students listening to a lecture in a modern academic hall with warm wood paneling and focused lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw-GMMWc_4LmjP9DSToIrf6Y2zN_839P6KEnKklJuEANfEnBVq9j0j9-aZJfi46s7cmn2_en-Xo-1P5zxvEnw_mP0Q9eYHdUuxvMX4aM9BpQWuE5c3Mc2uhGZVxwLRfeoRCO1W8vSAY2mDrPHw2iaDnh6QoX63LHO-IvOKGP1FjsHBrmTV65KHk0rBY-ZjLjEwzvm41ra1h7lEBA2jMKLk1Thfk1YJuIMJW_pM9o91xoL7nsjUt8p63PbjJcpaYGDDTEwKKUZKJT2o"/>
+<div class="absolute inset-0 bg-primary/20 group-hover:bg-primary/40 transition-colors flex items-center justify-center">
+<div class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 px-2 py-1 bg-black/60 backdrop-blur-md rounded text-[10px] text-white font-bold tracking-tighter">
+                            34:05
+                        </div>
+</div>
+<div class="mt-6">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-[10px] font-bold uppercase tracking-widest text-secondary">Seminar Internasional</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-[10px] font-medium text-on-surface-variant">15 Des 2023</span>
+</div>
+<h3 class="text-xl font-bold font-headline leading-tight text-primary group-hover:text-secondary transition-colors">Tantangan Etika dalam Teknologi Masa Depan</h3>
+</div>
+</article>
+</div>
+<div class="mt-20 flex justify-center">
+<nav class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant hover:bg-surface-container text-on-surface transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-on-primary font-bold text-sm">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant hover:bg-surface-container text-on-surface font-medium text-sm transition-all">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant hover:bg-surface-container text-on-surface font-medium text-sm transition-all">3</button>
+<span class="px-2 text-outline">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant hover:bg-surface-container text-on-surface transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</div>
+</main>
+</div>
+<footer class="w-full border-t border-emerald-100/10 mt-20 bg-white dark:bg-emerald-950">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-10 w-full max-w-7xl mx-auto">
+<div class="mb-6 md:mb-0">
+<span class="font-plus-jakarta font-bold text-emerald-800 text-lg">Sacred Archive</span>
+<p class="font-inter text-xs leading-relaxed opacity-80 mt-2 text-emerald-900 dark:text-emerald-50">© 2024 Sacred Archive Digital Library. Dedicated to the preservation of Islamic Heritage.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-emerald-800/60 dark:text-emerald-200/60 hover:text-amber-500 transition-colors text-xs font-semibold" href="#">About the Archive</a>
+<a class="text-emerald-800/60 dark:text-emerald-200/60 hover:text-amber-500 transition-colors text-xs font-semibold" href="#">Usage Policy</a>
+<a class="text-emerald-800/60 dark:text-emerald-200/60 hover:text-amber-500 transition-colors text-xs font-semibold" href="#">Contribution Guide</a>
+<a class="text-emerald-800/60 dark:text-emerald-200/60 hover:text-amber-500 transition-colors text-xs font-semibold" href="#">Contact Librarian</a>
+</div>
+</div>
+</footer>
+</body></html>
