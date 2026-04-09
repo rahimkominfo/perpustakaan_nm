@@ -1,7 +1,9 @@
 <!-- Sidebar Navigation -->
-<aside class="fixed left-0 top-0 h-screen w-72 bg-emerald-950 border-r border-emerald-800/30 shadow-2xl shadow-emerald-950/50 flex flex-col py-6 space-y-2 z-50">
-    <div class="px-8 mb-10">
-        <div class="flex items-center space-x-3 mb-2">
+<div x-show="sidebarOpen" @click="sidebarOpen = false" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden" style="display: none;"></div>
+
+<aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'" class="fixed left-0 top-0 h-screen w-72 bg-emerald-950 border-r border-emerald-800/30 shadow-2xl shadow-emerald-950/50 flex flex-col py-6 space-y-2 z-50 transition-transform duration-300 ease-in-out">
+    <div class="px-8 mb-10 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
             <div class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center">
                 <span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">mosque</span>
             </div>
@@ -10,6 +12,10 @@
                 <p class="text-xs text-emerald-300/60 uppercase tracking-widest font-semibold">Digital Archive Admin</p>
             </div>
         </div>
+        <!-- Close button for mobile -->
+        <button @click="sidebarOpen = false" class="lg:hidden text-emerald-300 hover:text-white">
+            <span class="material-symbols-outlined">close</span>
+        </button>
     </div>
     <nav class="flex-1 space-y-1 overflow-y-auto font-heading">
         <a class="flex items-center space-x-3 <?= url_is('admin/dashboard') ? 'bg-emerald-900 text-gold-500 rounded-lg ring-1 ring-gold-500/50 mx-4' : 'text-emerald-100/70 hover:text-white px-8 mx-2 hover:bg-emerald-900/50 hover:translate-x-1' ?> py-3 transition-all" href="<?= base_url('admin/dashboard') ?>">

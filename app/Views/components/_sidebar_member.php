@@ -1,7 +1,12 @@
 <!-- SideNavBar -->
-<aside class="h-screen w-64 fixed left-0 top-0 border-r border-emerald-100/20 bg-emerald-50 dark:bg-emerald-900/20 flex flex-col p-6 gap-4 z-40">
-    <div class="mb-8">
+<div x-show="sidebarOpen" @click="sidebarOpen = false" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden" style="display: none;"></div>
+
+<aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'" class="h-screen w-64 fixed left-0 top-0 border-r border-emerald-100/20 bg-emerald-50 dark:bg-emerald-900/20 flex flex-col p-6 gap-4 z-50 transition-transform duration-300 ease-in-out">
+    <div class="mb-8 flex items-center justify-between">
         <h2 class="text-lg font-bold text-emerald-800 dark:text-emerald-100 tracking-tight">Perpustakaan Masjid</h2>
+        <button @click="sidebarOpen = false" class="lg:hidden text-emerald-800 dark:text-emerald-100">
+            <span class="material-symbols-outlined">close</span>
+        </button>
     </div>
     <div class="mb-10 flex flex-col gap-1">
         <div class="flex items-center gap-3 mb-2">

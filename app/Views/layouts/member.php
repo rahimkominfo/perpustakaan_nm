@@ -44,12 +44,27 @@
     </script>
     <?= $this->renderSection('styles') ?>
 </head>
-<body class="bg-surface text-on-surface flex min-h-screen">
+<body class="bg-surface text-on-surface flex min-h-screen" x-data="{ sidebarOpen: false }">
     <?= $this->include('components/_sidebar_member') ?>
 
-    <main class="flex-1 ml-64 p-12 pattern-overlay min-h-screen">
-        <?= $this->renderSection('content') ?>
-    </main>
+    <div class="flex-1 flex flex-col min-h-screen overflow-x-hidden">
+        <!-- Mobile Header -->
+        <header class="lg:hidden flex items-center justify-between p-4 bg-emerald-50 border-b border-emerald-100/20 sticky top-0 z-30">
+            <div class="flex items-center gap-3">
+                <button @click="sidebarOpen = true" class="p-2 text-emerald-900 focus:outline-none">
+                    <span class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+                <h2 class="text-sm font-bold text-emerald-800 tracking-tight">Perpustakaan Masjid</h2>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-primary-500 overflow-hidden">
+                <img alt="User Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDONPqvedzOQuV_JqqyguiaO7gpwlvGCBQKEJds3h37YkAUTzFt-mrjR8QbDNQOrrwJanp5vZ9bJE80Tl5yYCCJHltkq7M3Gf5GLzgVi4ljAAdDU-iqlGcpbEVlhdJzakPPFg9bfeuq4Po5zFIVqxFDgngTKPCUU8ttoWxvGW5GHzC-6dER9QTkBB6r72jQelksoDHEuB7Nt6ZHHGYpHFmqvI2moRZmAdASzoJ_p3zbP_clPdtPaDqIDNisd1VcTh0vrZOayZMMq7PR"/>
+            </div>
+        </header>
+
+        <main class="flex-1 lg:ml-64 p-4 md:p-8 lg:p-12 pattern-overlay">
+            <?= $this->renderSection('content') ?>
+        </main>
+    </div>
 
     <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
     <?= $this->renderSection('scripts') ?>

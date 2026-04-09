@@ -52,13 +52,13 @@
     </script>
     <?= $this->renderSection('styles') ?>
 </head>
-<body class="bg-surface text-on-surface antialiased overflow-x-hidden">
+<body class="bg-surface text-on-surface antialiased overflow-x-hidden" x-data="{ sidebarOpen: false }">
     <?= $this->include('components/_sidebar_admin') ?>
 
-    <main class="ml-72 min-h-screen relative islamic-pattern">
+    <main class="ml-0 lg:ml-72 min-h-screen relative islamic-pattern">
         <?= $this->include('components/_topbar_admin') ?>
         
-        <div class="p-8 space-y-12">
+        <div class="p-4 md:p-8 space-y-12">
             <?= $this->renderSection('content') ?>
         </div>
     </main>
