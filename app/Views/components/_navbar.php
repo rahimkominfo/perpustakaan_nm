@@ -2,8 +2,10 @@
 <nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-emerald-950/80 backdrop-blur-xl shadow-xl shadow-emerald-900/5 dark:shadow-none" x-data="{ open: false }">
     <div class="flex justify-between items-center px-8 py-4 max-w-full mx-auto">
         <div class="flex items-center gap-8">
-            <a href="<?= base_url('/') ?>" class="text-xl font-extrabold tracking-tight text-emerald-900 dark:text-emerald-50 font-heading">
-                Perpustakaan Masjid Nailul Maram
+            <a href="<?= base_url('/') ?>" class="flex items-center gap-3 text-xl font-extrabold tracking-tight text-emerald-900 dark:text-emerald-50 font-heading group">
+                <img src="<?= base_url('assets/img/logo_masjid.jpeg') ?>" alt="Logo Masjid Nailul Maram" class="w-10 h-10 object-contain rounded-lg group-hover:scale-110 transition-transform duration-300">
+                <span class="hidden lg:inline">Perpustakaan Masjid Nailul Maram</span>
+                <span class="lg:hidden">Perpustakaan</span>
             </a>
             <div class="hidden md:flex gap-6 items-center font-heading">
                 <a class="<?= url_is('/') ? 'text-emerald-700 dark:text-amber-400 font-bold border-b-2 border-amber-400 pb-1' : 'text-emerald-800/70 dark:text-emerald-200/70 hover:text-emerald-900 transition-all duration-300' ?>" href="<?= base_url('/') ?>">Beranda</a>

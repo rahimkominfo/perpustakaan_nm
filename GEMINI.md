@@ -619,3 +619,13 @@ Saya akan memverifikasi implementasi frontend menggunakan browser subagent:
 
 > [!IMPORTANT]
 > Plan ini fokus **hanya pada frontend/UI**. Backend logic (controllers, models, database) akan direncanakan di fase terpisah setelah UI disetujui.
+
+---
+
+## 10. DATA SERVER LOKAL
+
+* **hostname:** localhost
+* **database:** nailul_maram_perpus
+* **username:** root
+* **password:** sembarangji
+
