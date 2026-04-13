@@ -386,32 +386,50 @@ class Admin extends BaseController
 
     public function galeri_audio_store()
     {
+        $category = $this->request->getPost('category');
+        
         $rules = [
             'title'    => 'required|max_length[255]',
-            'file'     => 'uploaded[file]|max_size[file,20480]|ext_in[file,mp3,wav,ogg]',
             'category' => 'required|in_list[murottal,kajian,podcast,lainnya]',
         ];
+
+        if ($category === 'murottal') {
+            $rules['dropbox_link'] = 'required';
+        } else {
+            $rules['file'] = 'uploaded[file]|max_size[file,20480]|ext_in[file,mp3,wav,ogg]';
+        }
 
         if (!$this->validate($rules)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
-        $file = $this->request->getFile('file');
-        $newName = $file->getRandomName();
-        $file->move(FCPATH . 'uploads/gallery/audios', $newName);
+        $filePath = '';
+        if ($category === 'murottal') {
+            $dropboxLink = $this->request->getPost('dropbox_link');
+            // Ubah link Dropbox agar bisa di-stream langsung (ganti dl=0 jadi raw=1)
+            $filePath = str_replace('dl=0', 'raw=1', $dropboxLink);
+            if (!str_contains($filePath, 'raw=1') && !str_contains($filePath, 'dl=1')) {
+                $filePath .= (str_contains($filePath, '?') ? '&' : '?') . 'raw=1';
+            }
+        } else {
+            $file = $this->request->getFile('file');
+            $newName = $file->getRandomName();
+            $file->move(FCPATH . 'uploads/gallery/audios', $newName);
+            $filePath = 'uploads/gallery/audios/' . $newName;
+        }
 
         $audioModel = new GalleryAudioModel();
         $audioModel->insert([
             'title'       => $this->request->getPost('title'),
             'description' => $this->request->getPost('description'),
             'narrator'    => $this->request->getPost('narrator'),
-            'file_path'   => 'uploads/gallery/audios/' . $newName,
+            'file_path'   => $filePath,
             'duration'    => $this->request->getPost('duration'),
-            'category'    => $this->request->getPost('category'),
+            'category'    => $category,
             'uploaded_by' => $this->session->get('user_id'),
         ]);
 
-        return redirect()->to(base_url('admin/arsip/audio'))->with('success', 'Audio berhasil diupload!');
+        return redirect()->to(base_url('admin/arsip/audio'))->with('success', 'Audio berhasil disimpan!');
     }
 
     public function galeri_audio_delete($id)
@@ -419,8 +437,11 @@ class Admin extends BaseController
         $audioModel = new GalleryAudioModel();
         $audio = $audioModel->find($id);
 
-        if ($audio && $audio['file_path'] && file_exists(FCPATH . $audio['file_path'])) {
-            unlink(FCPATH . $audio['file_path']);
+        if ($audio && $audio['file_path'] && !str_starts_with($audio['file_path'], 'http')) {
+            $fullPath = FCPATH . $audio['file_path'];
+            if (file_exists($fullPath)) {
+                unlink($fullPath);
+            }
         }
 
         $audioModel->delete($id);

@@ -3,15 +3,15 @@
 
 <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'" class="fixed left-0 top-0 h-screen w-72 bg-emerald-950 border-r border-emerald-800/30 shadow-2xl shadow-emerald-950/50 flex flex-col py-6 space-y-2 z-50 transition-transform duration-300 ease-in-out">
     <div class="px-8 mb-10 flex items-center justify-between">
-        <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center">
-                <span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">mosque</span>
+        <a href="<?= base_url('/') ?>" class="flex items-center space-x-3 group">
+            <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center overflow-hidden transition-transform group-hover:scale-105">
+                <img src="<?= base_url('assets/img/logo_masjid.jpeg') ?>" alt="Logo Masjid" class="w-full h-full object-cover">
             </div>
             <div>
-                <h2 class="text-lg font-bold text-white leading-tight">Jami Nailul Maram</h2>
+                <h2 class="text-lg font-bold text-white leading-tight group-hover:text-emerald-300 transition-colors">Jami Nailul Maram</h2>
                 <p class="text-xs text-emerald-300/60 uppercase tracking-widest font-semibold">Digital Archive Admin</p>
             </div>
-        </div>
+        </a>
         <!-- Close button for mobile -->
         <button @click="sidebarOpen = false" class="lg:hidden text-emerald-300 hover:text-white">
             <span class="material-symbols-outlined">close</span>

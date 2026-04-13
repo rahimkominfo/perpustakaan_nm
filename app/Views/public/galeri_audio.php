@@ -11,7 +11,7 @@
     
     // Audio Player Methods
     playAudio(audio) {
-        const fullUrl = '<?= base_url() ?>' + audio.file_path;
+        const fullUrl = audio.file_path.startsWith('http') ? audio.file_path : '<?= base_url() ?>' + audio.file_path;
         if (this.audioSrc === fullUrl) {
             this.toggleAudio();
         } else {
@@ -100,16 +100,16 @@
                                 class="w-12 h-12 flex items-center justify-center rounded-full bg-primary-900 text-white hover:scale-105 transition-transform group-hover:bg-gold-500 group-hover:text-primary-900">
                             <span class="material-symbols-outlined" 
                                   style="font-variation-settings: 'FILL' 1;"
-                                  x-text="audioSrc === '<?= base_url($aud['file_path']) ?>' && audioIsPlaying ? 'pause' : 'play_arrow'"></span>
+                                  x-text="audioSrc === '<?= str_starts_with($aud['file_path'], 'http') ? $aud['file_path'] : base_url($aud['file_path']) ?>' && audioIsPlaying ? 'pause' : 'play_arrow'"></span>
                         </button>
                         <div class="flex-1 w-full h-1 bg-primary-100 rounded-full relative">
                             <div class="absolute left-0 top-0 h-full bg-gold-500 rounded-full" 
-                                 :style="audioSrc === '<?= base_url($aud['file_path']) ?>' ? 'width: 100%; transition: width 0.3s ease;' : 'width: 0%'"
-                                 x-show="audioSrc === '<?= base_url($aud['file_path']) ?>' && audioIsPlaying"></div>
+                                 :style="audioSrc === '<?= str_starts_with($aud['file_path'], 'http') ? $aud['file_path'] : base_url($aud['file_path']) ?>' ? 'width: 100%; transition: width 0.3s ease;' : 'width: 0%'"
+                                 x-show="audioSrc === '<?= str_starts_with($aud['file_path'], 'http') ? $aud['file_path'] : base_url($aud['file_path']) ?>' && audioIsPlaying"></div>
                         </div>
                         <div class="text-xs font-bold text-on-surface-variant font-heading"><?= esc($aud['duration'] ?? '00:00') ?></div>
                         <?php if (!empty($aud['file_path'])): ?>
-                        <a href="<?= base_url($aud['file_path']) ?>" download class="flex items-center gap-2 px-4 py-2 bg-primary-50 text-primary-900 rounded-lg text-sm font-bold hover:bg-primary-100 transition-colors font-heading">
+                        <a href="<?= str_starts_with($aud['file_path'], 'http') ? $aud['file_path'] : base_url($aud['file_path']) ?>" download class="flex items-center gap-2 px-4 py-2 bg-primary-50 text-primary-900 rounded-lg text-sm font-bold hover:bg-primary-100 transition-colors font-heading">
                             <span class="material-symbols-outlined text-lg">download</span>
                             Unduh
                         </a>

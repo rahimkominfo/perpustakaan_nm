@@ -168,7 +168,7 @@
     },
     // Audio Player Methods
     playAudio(audio) {
-        const fullUrl = '<?= base_url() ?>' + audio.file_path;
+        const fullUrl = audio.file_path.startsWith('http') ? audio.file_path : '<?= base_url() ?>' + audio.file_path;
         if (this.audioSrc === fullUrl) {
             this.toggleAudio();
         } else {
@@ -278,7 +278,7 @@
                             class="w-12 h-12 rounded-lg bg-primary-900 flex items-center justify-center flex-shrink-0 group-hover:bg-gold-500 transition-colors">
                         <span class="material-symbols-outlined text-gold-500 group-hover:text-primary-900" 
                               style="font-variation-settings: 'FILL' 1;"
-                              x-text="audioSrc === '<?= base_url($aud['file_path']) ?>' && audioIsPlaying ? 'pause' : 'play_arrow'"></span>
+                              x-text="audioSrc === '<?= str_starts_with($aud['file_path'], 'http') ? $aud['file_path'] : base_url($aud['file_path']) ?>' && audioIsPlaying ? 'pause' : 'play_arrow'"></span>
                     </button>
                     <div>
                         <span class="text-[10px] font-bold uppercase tracking-widest text-gold-500 bg-gold-100 px-2 py-0.5 rounded"><?= esc(ucfirst($aud['category'] ?? 'Audio')) ?></span>
