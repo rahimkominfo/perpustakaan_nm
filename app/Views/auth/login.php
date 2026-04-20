@@ -50,7 +50,7 @@
             <h1 class="font-heading text-3xl md:text-4xl font-extrabold tracking-tighter text-primary-900 leading-tight mb-2">
                 Perpustakaan Masjid Jami Nailul Maram
             </h1>
-            <p class="text-on-surface-variant font-medium tracking-wide text-sm uppercase opacity-70">Digital Sacred Archive</p>
+            <!-- <p class="text-on-surface-variant font-medium tracking-wide text-sm uppercase opacity-70">Digital Sacred Archive</p> -->
         </div>
 
         <div class="w-full max-w-[440px] bg-white rounded-xl shadow-[0_32px_64px_-12px_rgba(0,53,39,0.08)] overflow-hidden border border-outline-variant/10">
@@ -83,7 +83,7 @@
                 <form class="space-y-6" action="<?= base_url('login') ?>" method="POST">
                     <?= csrf_field() ?>
                     <div class="relative group">
-                        <label class="block text-[11px] font-bold text-secondary uppercase tracking-[0.1em] mb-1">Email or Username</label>
+                        <label class="block text-[11px] font-bold text-secondary uppercase tracking-[0.1em] mb-1">Username</label>
                         <div class="relative flex items-center border-b border-outline-variant group-focus-within:border-primary-700 transition-colors duration-300">
                             <span class="material-symbols-outlined text-on-surface-variant absolute left-0 text-[20px]">person</span>
                             <input class="w-full pl-8 pr-0 py-3 bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-on-surface-variant/40 text-[0.9375rem]" name="identity" placeholder="Enter your email" type="text" required/>
@@ -92,17 +92,17 @@
                     <div class="relative group">
                         <div class="flex justify-between items-end mb-1">
                             <label class="block text-[11px] font-bold text-secondary uppercase tracking-[0.1em]">Password</label>
-                            <a class="text-[11px] font-bold text-primary-700 hover:text-primary-900 transition-colors uppercase tracking-[0.05em]" href="#">Forgot Password?</a>
+                            <!-- <a class="text-[11px] font-bold text-primary-700 hover:text-primary-900 transition-colors uppercase tracking-[0.05em]" href="#">Forgot Password?</a> -->
                         </div>
                         <div class="relative flex items-center border-b border-outline-variant group-focus-within:border-primary-700 transition-colors duration-300">
                             <span class="material-symbols-outlined text-on-surface-variant absolute left-0 text-[20px]">lock</span>
                             <input class="w-full pl-8 pr-10 py-3 bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-on-surface-variant/40 text-[0.9375rem]" name="password" placeholder="••••••••" type="password" required/>
                         </div>
                     </div>
-                    <div class="flex items-center gap-3">
+                    <!-- <div class="flex items-center gap-3">
                         <input class="h-4 w-4 rounded border-outline-variant text-primary-700 focus:ring-primary-500/20" id="remember-me" type="checkbox"/>
                         <label class="text-sm text-on-surface-variant font-medium cursor-pointer" for="remember-me">Remember Me</label>
-                    </div>
+                    </div> -->
                     <button class="w-full py-4 px-6 bg-gradient-to-r from-primary-900 to-primary-700 text-white font-bold rounded-lg shadow-lg shadow-primary-900/20 hover:opacity-90 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2" type="submit">
                         <span>Sign In</span>
                         <span class="material-symbols-outlined text-lg">arrow_forward</span>
@@ -119,14 +119,14 @@
     </main>
     <footer class="relative z-10 w-full bg-primary-900 py-12 px-8">
         <div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto gap-8">
-            <div class="text-lg font-bold text-gold-500">Sacred Archive</div>
+            <!-- <div class="text-lg font-bold text-gold-500">Sacred Archive</div>
             <div class="flex gap-8">
                 <a class="text-primary-100/60 hover:text-gold-500 text-[0.875rem] transition-colors" href="#">Privacy Policy</a>
                 <a class="text-primary-100/60 hover:text-gold-500 text-[0.875rem] transition-colors" href="#">Terms of Service</a>
                 <a class="text-primary-100/60 hover:text-gold-500 text-[0.875rem] transition-colors" href="#">Support</a>
-            </div>
+            </div> -->
             <div class="text-primary-100 text-[0.875rem] opacity-60">
-                © 2024 Digital Library Excellence. All rights reserved.
+                © 2026 Perpustakaan Nailul Maram
             </div>
         </div>
     </footer>

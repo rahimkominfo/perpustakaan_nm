@@ -30,10 +30,10 @@
         </div>
     </div>
     <div class="max-w-7xl mx-auto pt-12 mt-12 border-t border-emerald-800/50 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p class="text-emerald-200/40 text-xs font-body">© 2024 Masjid Jami Nailul Maram. All rights reserved.</p>
-        <div class="flex gap-8 text-xs text-emerald-200/40 font-body">
+        <p class="text-emerald-200/40 text-xs font-body">© 2025 Perpustakaan Masjid Jami Nailul Maram</p>
+        <!-- <div class="flex gap-8 text-xs text-emerald-200/40 font-body">
             <a class="hover:text-amber-200" href="#">Kebijakan Privasi</a>
             <a class="hover:text-amber-200" href="#">Syarat & Ketentuan</a>
-        </div>
+        </div> -->
     </div>
 </footer>

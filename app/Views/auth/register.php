@@ -64,7 +64,7 @@
             <h1 class="font-heading text-3xl md:text-4xl font-extrabold tracking-tighter text-primary-900 leading-tight mb-2">
                 Perpustakaan Masjid Jami Nailul Maram
             </h1>
-            <p class="text-on-surface-variant font-medium tracking-wide text-sm uppercase opacity-70">Create Your Academic Sanctuary</p>
+            <p class="text-on-surface-variant font-medium tracking-wide text-sm uppercase opacity-70">REGISTRASI AKUN</p>
         </div>
 
         <div class="w-full max-w-xl bg-white p-8 md:p-12 rounded-xl shadow-[0_30px_60px_-15px_rgba(20,27,43,0.06)] border border-outline-variant/10">
@@ -92,21 +92,21 @@
                         <input class="minimal-input py-2 text-on-surface placeholder:text-outline-variant/60" name="confirm_password" placeholder="••••••••" required type="password"/>
                     </div>
                 </div>
-                <div class="flex items-start space-x-3 pt-2">
+                <!-- <div class="flex items-start space-x-3 pt-2">
                     <input class="h-4 w-4 rounded border-outline-variant text-primary-700 focus:ring-primary-900" id="terms" name="terms" required type="checkbox"/>
                     <label class="text-sm text-on-surface-variant leading-relaxed" for="terms">
                         I agree to the <a class="text-primary-700 font-semibold hover:underline transition-all" href="#">terms and conditions</a> of the Sacred Archive.
                     </label>
-                </div>
+                </div> -->
                 <div class="flex flex-col space-y-4 pt-4">
                     <button class="w-full bg-primary-900 text-white py-4 px-6 rounded-md font-heading font-bold text-lg shadow-lg shadow-primary-900/20 hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-3" type="submit">
                         Create Account
                         <span class="material-symbols-outlined">arrow_forward</span>
                     </button>
                     <div class="flex items-center justify-center space-x-2 pt-2">
-                        <span class="text-sm text-on-surface-variant">Already have an account?</span>
+                        <span class="text-sm text-on-surface-variant">Sudah mempunyai akun?</span>
                         <a class="text-sm font-bold text-primary-700 hover:text-primary-900 transition-colors uppercase tracking-tight flex items-center gap-1" href="<?= base_url('login') ?>">
-                            Back to Login
+                            Silahkan Login
                         </a>
                     </div>
                 </div>
@@ -115,7 +115,7 @@
     </main>
     <footer class="relative z-10 w-full py-8 px-8 text-center">
         <p class="text-[0.75rem] font-body text-on-surface-variant/60 uppercase tracking-widest">
-            © 2024 Digital Library Excellence. All rights reserved.
+            © 2026 Perpustakaan Nailul Maram.
         </p>
     </footer>
 </body>
